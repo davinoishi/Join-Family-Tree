@@ -73,3 +73,77 @@ households. Results are in `docs/TEST-RESULTS.md`.
   give an untested connection access to every computer on that account. The app tests should use a
   separate account that belongs only to the test family.
 - Not tested: two accounts, truly simultaneous edits, any app other than Claude Code.
+
+**Added later on 23 December: the first invitation, and Muse stops at sign-in.**
+
+- The invitation was accepted. Davin noticed that the email comes from noBGP, and that accepting it leads to a
+  computer setup step nobody here needs. The workflows now warn the relative about both.
+- Muse's Connect link opened "Page not found". The first guess would be Muse, but probing showed the same page on
+  `signin.nobgp.com` for any unknown address, while a refused request shows "Authorization Error" instead.
+  Hypothesis, not proven: Muse builds the link with a wrong path, such as `/authorize` instead of
+  `/oauth2/authorize`.
+- Not tested: whether `mcp.getjoin.ai` changes the email's sender or the step after accepting.
+
+**Correction, same day: the Muse path.** The hypothesis was right about a wrong path but wrong about which one.
+Muse opened `/oauthorize`, not `/authorize`. With only the path changed to `/oauth2/authorize`, the sign-in service
+accepted the request (302 to its sign-in page, against 404 before). Join's published details are correct, so
+the setup guide may need to give Muse the exact addresses. Completing the sign-in is still untested.
+
+**Muse, second attempt, same day.** Telling Muse the exact addresses didn't help. It registered a new app ID and
+opened `/oauthorize` again, so the wrong path isn't a one-off typo. `/oauthorize` is `/oauth2/authorize` with one
+six-character piece missing (`2/auth` is one way to cut it). A web search found no other report of it. The
+workaround to try is correcting the address by hand. If that signs in, the fault is only in Muse's link.
+
+**Muse signs in, same day.** Davin opened the link with only the path corrected, and it worked. So noBGP's side is
+fine and the fault is in the link Muse makes. When checked right after, the drive had no edit from Muse yet.
+Still open: reading, editing, and whether the connection survives overnight.
+
+**Muse edits the tree, same day.** The entry arrived at 18:53 UTC: 1,290 to 1,356 bytes, 66 for the entry and
+nothing else. Read back from the Keeper's account, so the sharing works between an invited person and
+the Keeper. The drive doesn't record which account wrote, so that rests on Muse being signed in as the invited one.
+Muse went from biggest unknown to working with one fault, the sign-in link. Next: ChatGPT.
+
+**ChatGPT edits the tree, same day.** Its entry arrived at 18:58 UTC, after Muse's, which it kept. The file went
+from 1,356 to 1,439 bytes. It also reformatted the list onto separate lines, so apps don't leave the same
+spacing: the skill can't assume a file's layout, only its content. Next: Gemini.
+
+**Gemini stops before sign-in, same day.** No way to add a custom server on Davin's personal or work Google
+account. Work accounts are excluded by Google's rules. The personal one isn't explained: country, plan or a
+different menu could each do it. My instructions were also incomplete: they gave only the Settings path,
+though Google's page says it can sit under Personal Intelligence, and newer layouts use Customize, Connectors.
+
+**Correction, same day: Gemini isn't blocked on the personal account.** The direct address
+`gemini.google.com/customize/connectors` shows **+ Custom** on Davin's paid personal account, though the settings
+menu had no Connected Apps. The work account has no **+ Custom**, as Google says. New problem: Join's sign-in
+used the Gemini account's own address, which wasn't invited. Mixing two addresses was a test
+shortcut, and a real relative would normally use one, so the workflow now says which address to invite.
+
+**Added, same day: second invitation sent, for the Gemini test.** It went to the address the Gemini account uses,
+as a plain member, through the existing noBGP connection. Not accepted yet when this was written. Claude had suggested adding
+Join's own address to Davin's Claude first, to see whether the invitation email and the computer step differ there.
+Davin said no, because noBGP is already connected in Claude. That question stays open. ChatGPT is already connected
+through Join, so it could be tested there later, from an organization that account owns.
+
+**Gemini edits the tree, same day.** The entry arrived at 20:00 UTC: 1,439 to 1,513 bytes, 74 for the entry and
+nothing else, with the Muse and ChatGPT entries kept. The second invitation, to the address Gemini uses, fixed the
+sign-in. But Claude's test prompt failed as written. It said "Use only Join's file tools", and Gemini
+still didn't use the connector until Davin added `@join`. Naming a tool in plain words had been enough in
+Muse and ChatGPT, so Claude had assumed it was enough everywhere. It matters beyond the test: "Open our family tree"
+is the first thing a relative says, and in Gemini it may do nothing. Whether an installed skill fixes that is open (T5).
+All three outside apps have now edited the same file from invited accounts, with no entry lost.
+
+**Photos arrive, and bring their location with them, same day.** Davin uploaded 13 cat photos and a video (43 MB) through the
+noBGP app. All 14 are complete. The check was only meant to look for cut-off files, but it also looked for location
+tags, and 12 of 13 photos and the video have them. The PRD had a privacy section and never mentioned
+photos: a miss, since a recent photo can give a living relative's address to everyone invited. The skill can't strip
+it, because its file tools only edit text, so the fix is a warning before the first upload (P7). The files also went into
+`media` instead of `inbox`. If the maintainer does that, relatives will, so the skill checks both (P9).
+
+**The Join apps become a requirement, same day.** Davin wants uploads to work from the Join desktop and mobile apps. Join's
+public pages say Mac, Windows and Android, with iPhone "coming soon", and describe only a person's own devices, not shared
+drives. So this is unknown, not confirmed: new test T7, requirement P8 and a request to noBGP. T7 also asks whether
+installing Join puts a computer in the family's organization, which S2 forbids.
+
+**Two rules from the companies' help pages didn't hold.** ChatGPT accepted Join on a free account, and Gemini accepted it for a
+tester in Canada, on an account whose registered country isn't known. The PRD had taken "Business, Enterprise and Edu" and
+"US only" from the help pages.

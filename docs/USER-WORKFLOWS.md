@@ -46,13 +46,17 @@ in each company's help pages, and will be tried for real in tests T3 and T5.
 | App | Add Join | Add the skill | Check first |
 |---|---|---|---|
 | **Claude** | Connectors, then Add custom connector | Upload the Claude package in the skills settings. Code execution must be on | A free account gets one custom connector |
-| **ChatGPT** | On the web: Plugins, Add, Add custom MCP server | Plugins, Skills, Add, Upload from your computer. If that's missing, paste the skill text into a Project's instructions | Your plan may not offer either one |
-| **Gemini** | On the web: Settings, Connected Apps, Add a custom app | On the web: Skills, Create, Upload, with the Gemini package | US only, 18+, personal account, English, History on |
+| **ChatGPT** | On the web: Plugins, Add, Add custom MCP server | Plugins, Skills, Add, Upload from your computer. If that's missing, paste the skill text into a Project's instructions | Join worked on a free account. The skill upload is not tested, and your plan may not offer it |
+| **Gemini** | On the web: open `gemini.google.com/customize/connectors`, then **+ Custom**. Work accounts don't have it | On the web: Skills, Create, Upload, with the Gemini package | 18+, personal account, English, History on. Google says US only, but it worked for a tester in Canada |
 | **Muse** | Ask Muse to create a custom connector for the address | Attach or paste the skill, and ask Muse to save it | Not proven yet. It may need reconnecting |
 
 The address is the same in every app: `https://mcp.getjoin.ai/mcp`. The app then opens the noBGP sign-in
 page, where the person signs in or creates an account. They should choose **the email address that was
 invited**.
+
+**In Gemini, put `@join` in the message**, as in "@join Open our family tree". Without it, Gemini didn't use Join
+in our test, even when the message named it. We don't know yet whether every message needs it, so include it
+each time.
 
 ---
 
@@ -92,12 +96,14 @@ invited**.
 
 **Who:** Ana. **Before:** a tree and Leo's email address.
 
-1. Ana says "Invite Leo", and gives his email address.
+1. Ana says "Invite Leo", and gives his email address. If he uses Gemini, it should be the Google address he
+   uses there, because Join may sign him in with that one automatically.
 2. The assistant repeats the address and what Leo will be able to do, then asks for a yes.
    > I'll invite **leo@example.com** as a member. He'll be able to see, change and delete everything in
    > the tree. Send it?
 3. After a yes, it sends the invitation and gives Ana a message to forward, with the link, setup steps
-   for Leo's AI app and the date that the link expires.
+   for Leo's AI app and the date that the link expires. The message says that the email comes from
+   **noBGP**, the company that makes Join, and that he can skip the step about adding a computer.
 4. Ana sends Leo that message herself.
 
 **Finished when:** Ana has the link. Leo is a member only after he accepts.
@@ -114,7 +120,8 @@ invited**.
 
 **Who:** Leo. **Time:** 10 minutes or less (target).
 
-1. Leo opens the link, signs in with the invited address and accepts.
+1. Leo opens the link, signs in with the invited address and accepts. noBGP then asks him to set up a
+   computer. **He skips that and closes the page.** He's already a member.
 2. He connects Join to his AI app and adds the skill.
 3. He says "Open our family tree".
 4. The assistant finds the tree, says whose it is and how many people are in it, and explains who can see
@@ -127,6 +134,7 @@ invited**.
 
 | If this happens | Then |
 |---|---|
+| Gemini answers without looking at the tree | Add `@join` to the message and send it again |
 | No tree is found | Check whether he accepted, and whether he signed in with the invited address |
 | He belongs to two families' trees | Ask which one, and say its name whenever saving |
 | He isn't in the tree yet | Add him, and link him to someone who is |
@@ -174,16 +182,23 @@ copy goes in the chat only if the assistant needs to read it.
    > 2. Go to Networks, then your family's network, then Files, then **inbox**.
    > 3. Upload the photos, and tell me when they're there.
    >
+   > Phone photos and videos usually contain the place where they were taken, and everyone in the tree can read
+   > it. If you'd rather not share that, turn off location when you choose the photos.
+   >
    > If one has writing on it, attach it here as well and I'll read it.
 3. Leo says "done". The assistant lists what arrived, and asks about a few at a time: who, when, where.
 4. For a document attached to the chat, it shows its reading, with doubtful words marked, and Leo corrects it.
 5. It files each original in `media`, checks that the copy is complete, links it to the right people, and
    then clears it from `inbox`.
 
+**Uploading from the Join apps isn't confirmed yet.** Until test T7 shows that they can open the family's drive, use the
+browser. The exact steps for leaving out the location, on each phone, also still have to be tried.
+
 **Finished when:** `inbox` is empty, and each photo is linked to someone or listed as "who is this?".
 
 | If this happens | Then |
 |---|---|
+| The photos were put in `media` instead of `inbox` | Treat them as new: ask about them, then file them |
 | Nobody knows who's in the photo | File it as unknown and offer it to other relatives later |
 | The upload doesn't work on a phone | Try a computer, or send the photos to Ana |
 | Two files have the same name | Keep both, under different names |
