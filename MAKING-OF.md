@@ -58,3 +58,18 @@ from Claude, ChatGPT, Gemini and Muse. Wrote `docs/PRD.md` and `docs/USER-WORKFL
 can edit and delete in version 1, with a warning first; Muse may ship as experimental if it fails T3; a
 personal project with the noBGP connection stated in the README; browser uploads for photos if T2 passes.
 PRD section 15 now records them. Next are the tests, starting with T3 on Muse and T2 on phones.
+
+## Session 2 — 23 December 2026: the test family on a real drive
+
+Created a free test organization on noBGP with a private network and an invented family of 11 people in four
+households. Results are in `docs/TEST-RESULTS.md`.
+
+- Verified: setup from the chat, reading, editing, and refusal of an edit based on an old version
+  (`precondition_mismatch`) and of a `create_only` write to a taken name (`already_exists`).
+- **Wrong in the PRD:** E7 says one fact takes one write. A fact that disagrees took two, because the review
+  mark lives in `index.json`. Not resolved yet.
+- The test edits left each file's `changes` list empty, so E5 (keep the old value, who and why) is untested.
+- **Nearly a mistake:** the plan was for the maintainer to connect Muse with their own noBGP account. That would
+  give an untested connection access to every computer on that account. The app tests should use a
+  separate account that belongs only to the test family.
+- Not tested: two accounts, truly simultaneous edits, any app other than Claude Code.
