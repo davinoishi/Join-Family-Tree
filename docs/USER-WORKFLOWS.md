@@ -1,7 +1,7 @@
 # Join Family Tree: user workflows
 
 **Status:** draft 1, 23 December 2026. This describes how it should work. Nothing is built yet.
-**Companion:** the [PRD](PRD.md) has the requirements, limits and open decisions. Codes such as S4 and T2
+**Companion:** the [PRD](PRD.md) has the requirements, limits and decisions. Codes such as S4 and T2
 refer to it.
 
 The Example family is invented: **Ana** is the Keeper, **Leo** is her uncle, and **Rosa** is Ana's late

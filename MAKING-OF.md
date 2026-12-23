@@ -53,3 +53,8 @@ from Claude, ChatGPT, Gemini and Muse. Wrote `docs/PRD.md` and `docs/USER-WORKFL
 - Sources disagree on whether ChatGPT and Gemini offer skills on personal and free plans.
 
 **Open:** four decisions in PRD section 15, then the tests.
+
+**Added later on 23 December: all four decisions made.** Davin accepted each recommendation: every relative
+can edit and delete in version 1, with a warning first; Muse may ship as experimental if it fails T3; a
+personal project with the noBGP connection stated in the README; browser uploads for photos if T2 passes.
+PRD section 15 now records them. Next are the tests, starting with T3 on Muse and T2 on phones.

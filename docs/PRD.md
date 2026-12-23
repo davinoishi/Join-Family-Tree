@@ -1,6 +1,6 @@
 # Join Family Tree: product requirements
 
-**Status:** draft 1, 23 December 2026. Nothing is built yet.
+**Status:** draft 1, 23 December 2026. Decisions made (section 15), nothing built yet. Next: the tests in section 11.
 **Companion:** [User workflows](USER-WORKFLOWS.md) shows each step from the family's side.
 
 Every person, family and file named in this repository is invented.
@@ -350,14 +350,16 @@ measurements.
 | noBGP changes or closes Join | Plain files and GEDCOM export, so the family can leave |
 | Wrong research spreads quickly | R2 to R5: levels of certainty, disproved ideas kept, searches recorded |
 
-## 15. Decisions needed
+## 15. Decisions
 
-| # | Question | Recommendation |
+All four were made on 23 December 2026.
+
+| # | Decision | Why |
 |---|---|---|
-| 1 | Is it acceptable that every invited relative can change and delete everything in version 1? | Yes, with the warning in S5. Waiting for a read-only role would hold up everything |
-| 2 | Is Muse allowed to ship as experimental if it fails T3? | Yes |
-| 3 | Is this a personal project or an official noBGP one? | Personal, with the maintainer's connection to noBGP stated in the README |
-| 4 | Is the browser upload acceptable for photos in version 1? | Yes, if T2 passes |
+| 1 | In version 1, every invited relative can change and delete everything. The Keeper is warned before the first invitation (S5) | noBGP has no read-only role, and waiting for one would hold up everything |
+| 2 | Muse may ship as experimental if it fails T3 | The other three apps shouldn't wait for it |
+| 3 | This is a personal project. The README states the maintainer's connection to noBGP | Readers should know who is recommending Join |
+| 4 | Photos are uploaded in a browser in version 1, if T2 passes | AI apps can't send a photo to the shared drive today |
 
 ## 16. Sources
 
