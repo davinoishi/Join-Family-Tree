@@ -211,3 +211,27 @@ A small test skill that only reads ([steps](../tests/skill-install/README.md)) w
 - **The real skill has to fit in one file**, because Gemini doesn't take a zip with extra files.
 - Not recorded: the exact answers, the menu names, whether the ChatGPT account was the free one used before, and Claude.
 - Not tested: whether each app still has the skill on another day, and whether it follows a much longer one.
+
+## 24 December 2026: the first version of the skill
+
+[SKILL.md](../skill/join-family-tree/SKILL.md) is one file of about 22,000 bytes. The [example family](../examples/example-family) is on the test
+drive in place of the first test tree, which was kept in a separate folder.
+
+**Checked without an AI app:** [test_skill.py](../tests/skill/test_skill.py) runs 12 checks. The skill names only the 13 allowed Join tools, its description fits in 200
+characters, and its JSON examples pass the same checker as a real tree. The first run failed: in the skill's own example, Rosa had no
+death, so she'd have counted as living.
+
+**Tried on the drive by its author, Claude, from Claude Code** through noBGP's address, on a copy of the example:
+
+| Step | Result |
+|---|---|
+| Add a brother with a birth, a death and a job | Two saves: household, index |
+| Save the index with an old `sha256` | Refused, nothing written. Worked with the right one |
+| File a photo from `upload-here` | Same size and `sha256`. Line added, then the upload was cleared |
+| Settle Rosa's birth date as the Keeper | Review mark gone, both dates kept, reason logged |
+| Add a story | Saved and linked. It took one save more than needed, because the story was added after the household |
+| `check_tree.py` on the result | 17 people, 7 households, no problems |
+
+- **This is a weak test.** Whoever writes the instructions knows what they mean. The real one is whether ChatGPT, Gemini, Muse and Claude follow them ([steps](../tests/skill/README.md)).
+- Not tried with the skill: setup, invitations, research, import, export and merging. Setup and inviting did work from the chat on 23 December.
+- Not known: whether each app accepts a skill of this length, and whether it reads all of it.

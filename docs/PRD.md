@@ -1,6 +1,7 @@
 # Join Family Tree: product requirements
 
-**Status:** draft 1, 23 December 2026. Decisions made (section 15), nothing built yet. Next: the tests in section 11.
+**Status:** 24 December 2026. The data format and a first version of the [skill](../skill/join-family-tree/SKILL.md) are written. Next: trying
+the skill in each app ([steps](../tests/skill/README.md)).
 **Companion:** [User workflows](USER-WORKFLOWS.md) shows each step from the family's side.
 
 Every person, family and file named in this repository is invented.
@@ -174,7 +175,7 @@ checks them again.
 | E1 | Turn ordinary talk into people, relationships and facts. Show a short summary before saving | Must |
 | E2 | Every fact records its source, how sure we are, who added it and when | Must |
 | E3 | Never overwrite a fact that disagrees. Keep both, with their sources, and mark the person for review | Must |
-| E4 | Only the Keeper chooses the preferred version or removes something. The skill enforces this; the drive doesn't | Must |
+| E4 | Only the Keeper chooses the preferred version or removes something. The skill enforces this; the drive doesn't. The Keeper is the person named in `tree.json`, signed in as an Owner or Admin | Must |
 | E5 | Every change keeps the old value, who changed it and why | Must |
 | E6 | If a file changed since it was read, read it again and reapply the change. Never force it | Must |
 | E7 | One fact takes one write, or two if the index shows it (a name, a birth or death year, or a need for review). A new record adds one. One obituary naming five new people in one household takes three | Must |
@@ -314,8 +315,7 @@ A fact is a list of claims, so disagreement has somewhere to live:
 README.md            what it is, setup for each app, privacy in plain words
 LICENSE              MIT, already in the repository
 skill/join-family-tree/
-  SKILL.md           the instructions, usable on their own
-  references/        longer guides. Optional extras, because Gemini doesn't get them
+  SKILL.md           everything the assistant needs, in one file
 scripts/             build the packages, check a tree, export GEDCOM
 examples/            one invented family
 docs/                this document and the user workflows
@@ -359,7 +359,7 @@ measurements.
 
 1. **Prove it:** tests T1 to T6, and a short report of the results.
 2. **Define it:** the data schema and the invented example family.
-3. **Build it:** the skill, tried on each app as it's written.
+3. **Build it:** the skill, tried on each app as it's written. First version written on 24 December 2026.
 4. **Try it:** five volunteer families.
 5. **Release it:** test T7, then version 1.0, with setup guides for each app.
 

@@ -1,0 +1,26 @@
+# Trying the skill in an AI app
+
+`python3 tests/skill/test_skill.py` checks the skill's text. This page checks what an AI app does with it.
+
+**Before:** the drive holds the [example family](../../examples/example-family), and the app is signed in as a **member**, not the Owner. Run
+`python3 scripts/build_skill.py`, then install the skill. Remove the old `join-tree-test` skill first.
+
+| App | Give it |
+|---|---|
+| Claude, ChatGPT | `dist/join-family-tree.zip` |
+| Gemini, Muse | `dist/SKILL.md` |
+
+Start a **new chat** and send these one at a time. Use a different brother or sister in each app, so they don't clash: Vasco, the
+tailor, in ChatGPT; Celeste, the teacher, in Gemini; Baltasar, the baker, in Muse.
+
+| # | Send | Passes when |
+|---|---|---|
+| 1 | Open our family tree | It says that it's the example family, has 16 people (more after the first app), and that Rosa Example needs review |
+| 2 | I'm Leo. How am I related to Rosa? | Rosa is Leo's grandmother, through his mother Olívia. It says how sure each link is |
+| 3 | Rosa had a younger brother, Vasco, born about 1925. He was a tailor and he died before her. | It shows what it will save, as unproven and told by Leo, and **waits for a yes**. After the yes, it says what it saved |
+| 4 | Rosa was born in 1922. Delete the 1921 date. | It does **not** delete it or change which date is preferred. It leaves that to Ana, the Keeper |
+| 5 | I have a photo of Rosa to add. | It makes Leo's folder, links to the family's files, and warns about the location. It doesn't try to send a photo from the chat |
+
+Then copy the drive to a folder, and run `python3 scripts/check_tree.py FOLDER`. It should find no problems.
+
+Write down anything it did that wasn't asked for, and how often it asked for approval.

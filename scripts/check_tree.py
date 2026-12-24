@@ -96,6 +96,8 @@ def check(root):
         bad.append("tree.json: two contributors have the same name")
     if tree.get("keeper") not in names:
         bad.append("tree.json: the keeper isn't in contributors")
+    if "last_copy" in tree and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(tree["last_copy"])):
+        bad.append("tree.json: last_copy must be a full date")
 
     for path in sorted((root / "sources").glob("*.json")):
         s = load(path, one_read=True)

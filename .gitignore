@@ -6,3 +6,6 @@ tests/skill-install/packages/
 *.gedcom
 
 .DS_Store
+
+# Built skill packages
+dist/

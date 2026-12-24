@@ -39,6 +39,7 @@ person's facts stay in that file for good, even after they marry or their parent
   "format": 1,
   "name": "Example family (invented)",
   "keeper": "Ana",
+  "last_copy": "2026-12-24",
   "contributors": [
     { "name": "Ana", "person": "F-4MPD.2" },
     { "name": "Leo", "person": "F-9TWX.3" }
@@ -47,7 +48,7 @@ person's facts stay in that file for good, even after they marry or their parent
 ```
 
 Everyone who adds something is a contributor, and each name is used once. A second Leo becomes "Leo M.". `person` is left out for
-someone who isn't in the tree. **If `format` is higher than the skill knows, the skill only reads.**
+someone who isn't in the tree. `last_copy` is the day the Keeper last downloaded a copy, and is left out until then. **If `format` is higher than the skill knows, the skill only reads.**
 
 ## A household
 

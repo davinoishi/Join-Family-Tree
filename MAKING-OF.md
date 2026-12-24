@@ -237,3 +237,21 @@ breaks the example 24 ways (24 noticed).
 
 **The example's names, same day.** One contributor was renamed to Olívia, and the example was checked again afterwards: 16 people, no problems,
 24 of 24 breaks noticed. Names in the example are checked before every publish, so that they're all invented.
+
+**The skill, first version, same day.** `skill/join-family-tree/SKILL.md`: one file, about 22,000 bytes, rules first and the data format last.
+`scripts/build_skill.py` packs it, and `tests/skill/test_skill.py` checks it.
+
+- **The skill's own example broke the skill's own rule.** Rosa was born in 1921 with no death recorded, so by the 110-year rule she counted as living. An assistant
+  copies examples more faithfully than rules, so that would have spread. Found because the test runs the skill's JSON through the real tree
+  checker. The first draft also gave a man a `living_why` where the format wants a death "before 1990".
+- **Listing the whole drive is expensive.** A recursive `fs_list` of the test drive returned 168 entries and filled pages. The first draft did that at every monthly
+  copy and listed `/filed` for every batch of photos. Now it asks for one entry and compares `total` with the number of lines in `photos.json`.
+- **Two things got simpler than planned.** `network_list` gives a direct link to the family's files (`files_url`), so the upload steps lost three clicks. It also counts
+  computers per network, so the "no computers" check needs no `node_list`. Assumed: that a computer in the organization but in no network would be missed. Not tried.
+- **"I'm Ana" isn't enough to be the Keeper.** Anyone could say it. The skill also asks `whoami` for the role, which must be Owner or Admin. It's still a rule and not a lock.
+- **The `references` folder is gone from the plan**, since Gemini would never see it.
+- Tried on a copy of the example on the drive: a new brother, a refused save, a photo filed, a disagreement settled, a story. The checker found no problems in 17 people.
+  That was Claude following its own instructions, so it says little about the other apps. The story cost an extra save because Claude did it in the wrong order,
+  although the skill has the right one. The add steps now say it too.
+- Not tried: setup, invitations, research, import, export, merging, and whether the apps accept a skill this long.
+- The first test tree, with the entries from Muse, ChatGPT and Gemini, was copied to `old-tests/tree-1` on the test drive before the example replaced it.
