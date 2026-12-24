@@ -134,7 +134,7 @@ each time.
 
 | If this happens | Then |
 |---|---|
-| Gemini answers without looking at the tree, or says it has no connection | Add `@join` to the message and send it again. If that fails, check that Join is still connected at `gemini.google.com/customize/connectors` |
+| Gemini answers without looking at the tree, says it has no connection, or searches Google Drive | First check the profile picture: it must be the Google account where Join was added. Then add `@join` to the message and send it again. If that fails, check that Join is listed at `gemini.google.com/customize/connectors` |
 | No tree is found | Check whether he accepted, and whether he signed in with the invited address |
 | He belongs to two families' trees | Ask which one, and say its name whenever saving |
 | He isn't in the tree yet | Add him, and link him to someone who is |

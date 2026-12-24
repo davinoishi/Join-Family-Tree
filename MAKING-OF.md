@@ -190,3 +190,9 @@ wrote about "an external `@join` network shared drive": it read the name as plai
 dropped connection that leaves nothing for the name to point to, or a name that was typed and not picked from a menu. The connector page
 hasn't been looked at yet, and Claude's prompt says "shared drive", which is also a Google Drive term. It worked with those words
 on the first day, so that's a weak suspect.
+
+**Correction, same day: Gemini didn't fail, it was the wrong account.** Both overnight tries ran on Davin's work Google account, where Join was
+never added. WRONG THEORIES: a missing `@join`, a dropped connection, a name typed and not picked from the menu, and the words
+"shared drive". Claude wrote two failures into the results and was ready to call Gemini experimental. What gave it away was the
+connector page: no Join and no **+ Custom**, exactly what the work account had shown the day before. Lesson: check which
+account is signed in before looking for a cause. Gemini gives no hint, so the guide now puts that check first.

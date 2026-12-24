@@ -6,7 +6,7 @@ Results of the tests in [PRD section 11](PRD.md). All data is invented.
 |---|---|---|
 | T1 Two accounts | Passed: invited, accepted, and an edit from the invited side was read by the Keeper. Assumes that Muse was signed in with the invited account, which the drive doesn't show | 23 Dec 2026 |
 | T2 Photos | iPhone browser: 3 photos and a video arrived complete, but an upload replaces a file with the same name, see below. Still to do: 20 files at once, and Android | 23 Dec 2026 |
-| T3 Four apps | Claude Code: read and edit work. Muse: editing works and the connection lasted overnight, but sign-in needs the link corrected by hand, see below. ChatGPT: passed. Gemini: editing works on a paid personal account when the prompt includes `@join`, not available on a work account. Next-day check failed twice, cause not known yet, see below. The Claude app: not started | 24 Dec 2026 |
+| T3 Four apps | Claude Code: read and edit work. Muse: editing works and the connection lasted overnight, but sign-in needs the link corrected by hand, see below. ChatGPT: passed. Gemini: editing works on a paid personal account when the prompt includes `@join`, not available on a work account. Next-day check still to do, see below. The Claude app: not started | 24 Dec 2026 |
 | T4 Collision | Partly passed, with one account | 23 Dec 2026 |
 | T5 Skill install | Not started | |
 | T6 Size | Not started. The test tree has 11 people | |
@@ -158,11 +158,10 @@ Each app was asked to read the tree again, about 24 hours after its first edit, 
 |---|---|
 | **ChatGPT** | **Yes.** It read both files. It also reported Gemini's entry in the `changes` list, which was added after ChatGPT's last read, so this was a fresh read |
 | **Muse** | **Yes.** It read `index.json` correctly. Asked again for the `changes` list, it gave all three entries, two of which were added after its own edit, so this was a fresh read |
-| **Gemini** | **No, twice.** With `@join` in the message, it first said "I don't have access to an active connection". In the second try it searched Google Drive instead, and wrote about "an external `@join` network shared drive" |
+| **Gemini** | **Not tested yet.** Both tries were made on a work account by mistake, where Join was never added |
 
-**What Gemini's second answer shows.** It treated `@join` as ordinary words, not as the connector. That can happen
-if the connection dropped, or if the name wasn't picked from Gemini's menu. Not known yet: what the
-connector page says about Join, and whether a menu appeared. The words "shared drive" in the prompt may also have sent
-it to Google Drive, but the same words worked on the first day.
+**What a wrong account looks like in Gemini.** It doesn't say so. It answered "I don't have access to an active
+connection", then searched Google Drive and treated `@join` as ordinary words. The connector page showed no Join and no
+**+ Custom**. A relative with two Google accounts could easily end up here, so the guide says to check the account first.
 
 Reports of Muse connections dropping after about an hour did not show up here.
