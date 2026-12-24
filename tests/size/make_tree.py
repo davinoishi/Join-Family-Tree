@@ -36,7 +36,7 @@ def build(total, seed):
     def claim(value, status=None):
         return {"value": str(value), "status": status or rnd.choice(["confirmed", "likely", "unproven"]),
                 "source": rnd.choice(["S-" + "".join(rnd.choice(LETTERS) for _ in range(4)), "told by Ana"]),
-                "by": rnd.choice(["Ana", "Leo", "Clara"]), "on": "2026-12-24", "preferred": True}
+                "by": rnd.choice(["Ana", "Leo", "Olívia"]), "on": "2026-12-24", "preferred": True}
 
     def add(home, born, last, parents=None):
         pid = f"{home['id']}.{len(home['people']) + 1}"

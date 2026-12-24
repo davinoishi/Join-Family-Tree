@@ -1,0 +1,12 @@
+{
+  "id": "F-6VTK",
+  "partners": ["F-9TWX.3", "F-6VTK.1"],
+  "children": [
+    { "id": "F-6VTK.2", "link": "adopted", "status": "confirmed", "source": "told by Leo", "by": "Leo", "on": "2026-12-24" }
+  ],
+  "people": [
+    { "id": "F-6VTK.1", "name": "Rui Testcase", "living": true },
+    { "id": "F-6VTK.2", "name": "Sofia Testcase", "living": true }
+  ],
+  "changes": []
+}

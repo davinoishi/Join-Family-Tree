@@ -1,0 +1,49 @@
+{
+  "id": "F-2B9C",
+  "partners": ["F-2B9C.1", "F-2B9C.2"],
+  "children": [
+    { "id": "F-7K3Q.2", "link": "birth", "status": "confirmed", "source": "S-M2XD-rosa-baptism-1921", "by": "Ana", "on": "2026-12-24" },
+    { "id": "F-2B9C.3", "link": "birth", "status": "likely", "source": "S-P8RV-rosa-obituary-2003", "by": "Ana", "on": "2026-12-24", "gap": "The obituary names a brother Tomás but not his parents" }
+  ],
+  "people": [
+    {
+      "id": "F-2B9C.1",
+      "name": "Manuel Example",
+      "birth": [
+        { "value": "about 1890", "status": "likely", "source": "S-M2XD-rosa-baptism-1921", "by": "Ana", "on": "2026-12-24", "gap": "Worked out from his age, 31, in the baptism record" }
+      ],
+      "death": [
+        { "value": "1961", "status": "unproven", "source": "told by Olívia", "by": "Ana", "on": "2026-12-24" }
+      ]
+    },
+    {
+      "id": "F-2B9C.2",
+      "name": "Beatriz Sample",
+      "birth": [
+        { "value": "1895", "status": "unproven", "source": "told by Olívia", "by": "Ana", "on": "2026-12-24" }
+      ],
+      "death": [
+        { "value": "1970", "status": "unproven", "source": "told by Olívia", "by": "Ana", "on": "2026-12-24" }
+      ]
+    },
+    {
+      "id": "F-2B9C.3",
+      "name": "Tomás Example",
+      "death": [
+        { "value": "before 2003-10-12", "status": "confirmed", "source": "S-P8RV-rosa-obituary-2003", "by": "Ana", "on": "2026-12-24" },
+        { "value": "1944", "status": "disproved", "source": "told by Leo", "by": "Leo", "on": "2026-12-24", "why": "The sailor lost in 1944 was another Tomás Example, from Mockville" }
+      ],
+      "occupation": [
+        { "value": "Sailor", "status": "unproven", "source": "told by Leo", "by": "Leo", "on": "2026-12-24" }
+      ],
+      "stories": ["T-5RGN-tomas-and-the-sea.md"],
+      "searches": [
+        { "where": "Invented crew lists of Port Sample, 1935 to 1950", "looked_for": "Tomás Example, Thomas Example", "found": "nothing", "by": "Leo", "on": "2026-12-24" }
+      ]
+    },
+    { "id": "F-2B9C.4", "name": "Tommy Example", "merged_into": "F-2B9C.3" }
+  ],
+  "changes": [
+    { "what": "Merged F-2B9C.4 into F-2B9C.3", "was": "Tommy Example, a sailor, added as a separate person", "why": "Olívia says Tommy was Tomás", "by": "Ana", "on": "2026-12-24" }
+  ]
+}

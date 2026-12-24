@@ -1,0 +1,12 @@
+{
+  "id": "F-4MPD",
+  "partners": ["F-9TWX.2", "F-4MPD.1"],
+  "children": [
+    { "id": "F-4MPD.2", "link": "birth", "status": "confirmed", "source": "told by Ana", "by": "Ana", "on": "2026-12-24" }
+  ],
+  "people": [
+    { "id": "F-4MPD.1", "name": "Inês Demo", "living": true },
+    { "id": "F-4MPD.2", "name": "Ana Specimen", "living": true }
+  ],
+  "changes": []
+}

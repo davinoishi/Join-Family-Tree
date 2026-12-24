@@ -1,0 +1,14 @@
+{
+  "id": "F-9TWX",
+  "partners": ["F-9TWX.1", "F-7K3Q.3"],
+  "children": [
+    { "id": "F-9TWX.2", "link": "birth", "status": "confirmed", "source": "told by Olívia", "by": "Ana", "on": "2026-12-24" },
+    { "id": "F-9TWX.3", "link": "birth", "status": "confirmed", "source": "told by Olívia", "by": "Ana", "on": "2026-12-24" }
+  ],
+  "people": [
+    { "id": "F-9TWX.1", "name": "Jorge Specimen", "living": true },
+    { "id": "F-9TWX.2", "name": "Paulo Specimen", "living": true },
+    { "id": "F-9TWX.3", "name": "Leo Specimen", "living": true }
+  ],
+  "changes": []
+}

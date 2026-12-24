@@ -1,0 +1,33 @@
+{
+  "id": "F-8HJW",
+  "partners": ["F-7K3Q.1", "F-8HJW.1"],
+  "marriage": [
+    { "value": "1940-06-01", "status": "confirmed", "source": "S-W4KC-henrique-marriage-1940", "by": "Leo", "on": "2026-12-24" }
+  ],
+  "children": [
+    { "id": "F-8HJW.2", "link": "birth", "status": "likely", "source": "told by Olívia", "by": "Leo", "on": "2026-12-24", "gap": "No birth record seen" }
+  ],
+  "people": [
+    {
+      "id": "F-8HJW.1",
+      "name": "Marta Mockup",
+      "names": [
+        { "value": "Марта Мокап", "status": "confirmed", "source": "S-W4KC-henrique-marriage-1940", "by": "Leo", "on": "2026-12-24", "kind": "other script" }
+      ],
+      "death": [
+        { "value": "about 1943", "status": "unproven", "source": "told by Olívia", "by": "Leo", "on": "2026-12-24" }
+      ]
+    },
+    {
+      "id": "F-8HJW.2",
+      "name": "Artur Placeholder",
+      "birth": [
+        { "value": "1941", "status": "unproven", "source": "told by Olívia", "by": "Leo", "on": "2026-12-24" }
+      ],
+      "death": [
+        { "value": "1999", "status": "unproven", "source": "told by Olívia", "by": "Leo", "on": "2026-12-24" }
+      ]
+    }
+  ],
+  "changes": []
+}

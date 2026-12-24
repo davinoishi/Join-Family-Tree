@@ -141,7 +141,7 @@ What this means for the design:
   Extra reference files can help in the other apps, but no rule or step may exist only there.
 - **One package and one file.** A zip with the skill's folder for Claude and ChatGPT, and `SKILL.md` for Gemini and Muse.
 - **Few writes.** Gemini asks the user to confirm every write, and ChatGPT may ask. Saving one fact should
-  take one write (E7).
+  take one or two (E7).
 - **The skill removes Gemini's need for `@join`.** Without a skill, Gemini didn't use Join until the prompt included it.
   With the test skill installed, "Open our test family tree" was enough. So relatives install the skill first, and
   `@join` is only for when something goes wrong. The skill's text must name the Join tools and say when to use them.
@@ -177,7 +177,7 @@ checks them again.
 | E4 | Only the Keeper chooses the preferred version or removes something. The skill enforces this; the drive doesn't | Must |
 | E5 | Every change keeps the old value, who changed it and why | Must |
 | E6 | If a file changed since it was read, read it again and reapply the change. Never force it | Must |
-| E7 | One fact from a source already saved, or told by a relative, takes one write. One obituary naming five new people takes five writes or fewer | Must |
+| E7 | One fact takes one write, or two if the index shows it (a name, a birth or death year, or a need for review). A new record adds one. One obituary naming five new people in one household takes three | Must |
 | E8 | Check for a likely duplicate before adding a person | Must |
 | E9 | Handle adoption, step-parents, remarriage, unmarried parents, same-sex couples, unknown parents, name changes and names in other scripts | Must |
 | E10 | Import a GEDCOM file, the standard family tree format, up to 200 people | Should |
@@ -195,7 +195,7 @@ checks them again.
 | P7 | Before the first upload, warn that phone photos and videos usually carry the place where they were taken, and give the steps to leave it out | Must |
 | P8 | Uploading works from the Join apps, on a computer and a phone, as well as in a browser | Must, once T7 shows that it's possible |
 | P9 | Find new files that were put straight into `filed`, or anywhere outside `upload-here`, and treat them like files in `upload-here` | Must |
-| P10 | One person's upload can never replace another's. Each relative uploads to their own folder, such as `upload-here/leo`, which the skill makes first. Filed photos get a unique name, such as `M-6H2K.jpeg`, that no camera would use | Must |
+| P10 | One person's upload can never replace another's. Each relative uploads to their own folder, such as `upload-here/leo`, which the skill makes first. Filed photos get a unique name, such as `M-6H2K-rosa-portrait.jpeg`, that no camera would use | Must |
 
 ### Research
 
@@ -258,8 +258,8 @@ questions, so a leak would do real harm.
 
 ## 9. How the tree is stored
 
-Readable files, so a family can open them without us. The exact schema is the next document. This is the
-shape:
+Readable files, so a family can open them without us. [DATA-FORMAT.md](DATA-FORMAT.md) has every field, and there's a
+complete example in [examples/example-family](../examples/example-family). This is the shape:
 
 ```text
 family-tree/                   the shared drive
@@ -267,7 +267,8 @@ family-tree/                   the shared drive
   index.json                   one short line per person: id, name, years, living, needs review,
                                the household of their parents, and the households they're a partner in
   families/F-7K3Q.json         one household: a couple, their children, and all their facts
-  sources/S-M2XD.json          one record: citation, link, excerpt, how it was read
+  sources/S-M2XD-<words>.json  one record: citation, link, excerpt, how it was read
+  photos.json                  one short line per filed photo: who, when, where, from whom
   stories/                     memories and longer writing, as Markdown
   filed/                       photos and documents that the assistant has named and linked
   upload-here/<person>/        new uploads, waiting to be filed, one folder per relative
@@ -282,7 +283,8 @@ family-tree/                   the shared drive
 | Household and source files stay under 32 KB | That's one read. A larger household moves its longer text to `stories`. The index holds about 500 people per read |
 | The index links each person to their parents' household and their own | Without this, finding someone's parents could mean opening every household. Found in test T6 |
 | The index is short rows, not named fields | Half the size: 61 bytes a person against 116 |
-| `index.json` can be rebuilt from the other files | If it's ever damaged, nothing is lost |
+| `index.json` can be rebuilt from the other files | If it's ever damaged, nothing is lost. It's saved last, and the skill corrects it when it differs from a household |
+| Source and photo names include a few words | A list of file names shows what's there, without opening anything |
 
 A fact is a list of claims, so disagreement has somewhere to live:
 
@@ -291,7 +293,7 @@ A fact is a list of claims, so disagreement has somewhere to live:
   "id": "F-7K3Q.2",
   "name": "Rosa Example",
   "birth": [
-    { "value": "1921-03-04", "status": "confirmed", "source": "S-M2XD", "by": "Ana", "on": "2027-01-10", "preferred": true },
+    { "value": "1921-03-04", "status": "confirmed", "source": "S-M2XD-rosa-baptism-1921", "by": "Ana", "on": "2027-01-10", "preferred": true },
     { "value": "1922", "status": "unproven", "source": "told by Leo", "by": "Leo", "on": "2027-01-12" }
   ]
 }

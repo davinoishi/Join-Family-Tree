@@ -1,0 +1,20 @@
+{
+  "id": "F-3QZN",
+  "partners": ["F-3QZN.1"],
+  "children": [
+    { "id": "F-2B9C.2", "link": "birth", "status": "unproven", "source": "told by Olívia", "by": "Ana", "on": "2026-12-24" }
+  ],
+  "people": [
+    {
+      "id": "F-3QZN.1",
+      "name": "Luísa Sample",
+      "birth": [
+        { "value": "about 1870", "status": "unproven", "source": "told by Olívia", "by": "Ana", "on": "2026-12-24" }
+      ],
+      "death": [
+        { "value": "before 1930", "status": "unproven", "source": "told by Olívia", "by": "Ana", "on": "2026-12-24" }
+      ]
+    }
+  ],
+  "changes": []
+}

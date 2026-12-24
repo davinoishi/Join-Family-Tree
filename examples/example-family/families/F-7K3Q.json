@@ -1,0 +1,46 @@
+{
+  "id": "F-7K3Q",
+  "partners": ["F-7K3Q.1", "F-7K3Q.2"],
+  "children": [
+    { "id": "F-7K3Q.3", "link": "birth", "status": "confirmed", "source": "S-P8RV-rosa-obituary-2003", "by": "Ana", "on": "2026-12-24" },
+    { "id": "F-8HJW.2", "link": "step", "status": "unproven", "source": "told by Olívia", "by": "Leo", "on": "2026-12-24" }
+  ],
+  "people": [
+    {
+      "id": "F-7K3Q.1",
+      "name": "Henrique Placeholder",
+      "birth": [
+        { "value": "1918", "status": "unproven", "source": "told by Olívia", "by": "Ana", "on": "2026-12-24" }
+      ],
+      "death": [
+        { "value": "1985", "status": "likely", "source": "S-P8RV-rosa-obituary-2003", "by": "Ana", "on": "2026-12-24", "gap": "The obituary says he died 18 years before Rosa" }
+      ],
+      "occupation": [
+        { "value": "Baker", "status": "confirmed", "source": "S-W4KC-henrique-marriage-1940", "by": "Leo", "on": "2026-12-24" }
+      ]
+    },
+    {
+      "id": "F-7K3Q.2",
+      "name": "Rosa Example",
+      "review": "Two birth years: 1921 in the baptism record, 1922 from Leo",
+      "names": [
+        { "value": "Rosa Placeholder", "status": "unproven", "source": "told by Olívia", "by": "Ana", "on": "2026-12-24", "kind": "married name" }
+      ],
+      "birth": [
+        { "value": "1921-03-04", "status": "confirmed", "source": "S-M2XD-rosa-baptism-1921", "by": "Ana", "on": "2026-12-24", "preferred": true },
+        { "value": "1922", "status": "unproven", "source": "told by Leo", "by": "Leo", "on": "2026-12-24" }
+      ],
+      "birthplace": [
+        { "value": "Exampleton", "status": "unproven", "source": "told by Leo", "by": "Leo", "on": "2026-12-24" }
+      ],
+      "baptism": [
+        { "value": "1921-03-20", "status": "confirmed", "source": "S-M2XD-rosa-baptism-1921", "by": "Ana", "on": "2026-12-24" }
+      ],
+      "death": [
+        { "value": "2003-10-12", "status": "confirmed", "source": "S-P8RV-rosa-obituary-2003", "by": "Ana", "on": "2026-12-24" }
+      ]
+    },
+    { "id": "F-7K3Q.3", "name": "Olívia Placeholder", "living": true }
+  ],
+  "changes": []
+}

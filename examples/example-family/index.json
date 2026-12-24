@@ -1,0 +1,18 @@
+{"format":1,"columns":["id","name","also","years","flags","parents in","partner in"],"people":[
+["F-2B9C.1","Manuel Example","","c1890-1961","","","F-2B9C"],
+["F-2B9C.2","Beatriz Sample","","1895-1970","","F-3QZN","F-2B9C"],
+["F-2B9C.3","Tomás Example","","-<2003","","F-2B9C",""],
+["F-3QZN.1","Luísa Sample","","c1870-<1930","","","F-3QZN"],
+["F-4MPD.1","Inês Demo","","","L","","F-4MPD"],
+["F-4MPD.2","Ana Specimen","","","L","F-4MPD",""],
+["F-6VTK.1","Rui Testcase","","","L","","F-6VTK"],
+["F-6VTK.2","Sofia Testcase","","","L","F-6VTK:adopted",""],
+["F-7K3Q.1","Henrique Placeholder","","1918-1985","","","F-7K3Q F-8HJW"],
+["F-7K3Q.2","Rosa Example","Rosa Placeholder","1921-2003","R","F-2B9C","F-7K3Q"],
+["F-7K3Q.3","Olívia Placeholder","","","L","F-7K3Q","F-9TWX"],
+["F-8HJW.1","Marta Mockup","Марта Мокап","-c1943","","","F-8HJW"],
+["F-8HJW.2","Artur Placeholder","","1941-1999","","F-8HJW F-7K3Q:step",""],
+["F-9TWX.1","Jorge Specimen","","","L","","F-9TWX"],
+["F-9TWX.2","Paulo Specimen","","","L","F-9TWX","F-4MPD"],
+["F-9TWX.3","Leo Specimen","","","L","F-9TWX","F-6VTK"]
+]}

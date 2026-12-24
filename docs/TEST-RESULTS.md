@@ -193,7 +193,8 @@ in. Written as short rows, it's also half the size:
 - 500 people nearly fill one read (30,610 of 32,768 bytes). Longer names would need two.
 - **Not tested:** whether ChatGPT, Gemini and Muse handle an index this long, and how well they look things up in it.
 - **Makes E7 harder:** birth and death years and the new links are in both the household and the index, so changing them takes
-  two writes. That has to be settled in the data format.
+  two writes. Settled the same day: the household is the truth, and the index is a copy
+  that's saved last ([data format](DATA-FORMAT.md)).
 
 ## 24 December 2026: installing a skill
 

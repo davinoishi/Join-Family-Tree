@@ -219,3 +219,21 @@ yesterday's advice. WRONG: "Gemini expects `SKILL.md` at the top of the zip" cam
 Gemini read that zip and couldn't install it, and only the plain `SKILL.md` worked. That's more than a packaging detail: the
 plan had a `references` folder with the data format and privacy rules in it, and Gemini would never have seen them. Everything
 essential now has to fit in one file.
+
+**Data format, version 1, same day.** `docs/DATA-FORMAT.md`, an example family of 16 people, `scripts/check_tree.py`, and a test that
+breaks the example 24 ways (24 noticed).
+
+- **E7 lost its promise.** "One fact, one write" can't be kept, because the index needs birth and death years to tell apart people with the same
+  name. Now: one save, or two if the index shows the fact. The household is the truth, the index is a copy saved last, and the
+  skill corrects it when they differ. Five new people from one obituary take three saves, not five.
+- **The old test tree broke our own privacy rule.** Tomás had no birth or death date and was marked not living, though the PRD says
+  that an unknown birth counts as living. The obituary already had the answer: he died before Rosa. The checker now looks for this.
+- **The first index made a step-parent look like a birth parent.** Both households were just listed, in ID order. An assistant naming
+  grandparents from the index would have picked the wrong ones. Now birth parents come first without a label, and others are written `F-7K3Q:step`.
+- **`fs_copy` replaces a file with the same name**, the same trap as the web upload, so filed photos need a unique name and a check first.
+- Tried on the drive: two index edits in one save, an old `sha256` refused, a photo copied inside the drive with a matching
+  `sha256` (`f98609a6`). An edit returns the new `sha256`, so the next one needs no fresh read.
+- Not tested: whether the AI apps follow the format. That needs the skill.
+
+**The example's names, same day.** One contributor was renamed to Olívia, and the example was checked again afterwards: 16 people, no problems,
+24 of 24 breaks noticed. Names in the example are checked before every publish, so that they're all invented.

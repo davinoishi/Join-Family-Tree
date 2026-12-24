@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "name": "Example family (invented)",
+  "keeper": "Ana",
+  "contributors": [
+    { "name": "Ana", "person": "F-4MPD.2" },
+    { "name": "Leo", "person": "F-9TWX.3" },
+    { "name": "Olívia", "person": "F-7K3Q.3" }
+  ]
+}
