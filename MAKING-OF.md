@@ -212,3 +212,10 @@ grandparents correctly. Cost: more facts live in two places, so E7's "one fact, 
 **Test skill for T5, same day.** It only reads, and it answers in three fixed lines so that a pass is easy to see. The prompt, "Open our test family
 tree", doesn't name Join on purpose: that's how a relative talks, and it shows whether a skill removes Gemini's need for `@join`.
 Written, not installed anywhere yet. The upload problem was reported to noBGP through its feedback tool.
+
+**T5 passes, and the skill replaces `@join`, same day.** The test skill installed in ChatGPT, Gemini and Muse, and "Open our test family
+tree" worked in each, by Davin's report. In Gemini it worked without `@join`, so the guide drops "include it each time", which was
+yesterday's advice. WRONG: "Gemini expects `SKILL.md` at the top of the zip" came from a search excerpt of Google's help page.
+Gemini read that zip and couldn't install it, and only the plain `SKILL.md` worked. That's more than a packaging detail: the
+plan had a `references` folder with the data format and privacy rules in it, and Gemini would never have seen them. Everything
+essential now has to fit in one file.

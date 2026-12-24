@@ -6,7 +6,7 @@ Uses a small test skill that only reads. Run `python3 build.py` to make the pack
 |---|---|
 | Claude | `packages/join-tree-test-folder.zip` |
 | ChatGPT | `packages/join-tree-test-folder.zip`. If that's refused, `join-tree-test-flat.zip`, then `SKILL.md` |
-| Gemini | `packages/join-tree-test-flat.zip`. If that's refused, `SKILL.md` |
+| Gemini | `packages/SKILL.md`. On 24 December 2026 it read the zip but couldn't install it |
 | Muse | Attach or paste `SKILL.md`, and ask Muse to save it as a skill |
 
 Start a **new chat** and say only this:

@@ -4,3 +4,5 @@ tests/skill-install/packages/
 # Real family data never belongs in this repository
 *.ged
 *.gedcom
+
+.DS_Store

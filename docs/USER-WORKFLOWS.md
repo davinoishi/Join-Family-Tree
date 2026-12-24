@@ -41,22 +41,21 @@ flowchart TD
 ## Connecting your AI app
 
 Workflows 1 and 3 both need this. It's done once per person. The labels were checked on 23 December 2026
-in each company's help pages, and will be tried for real in tests T3 and T5.
+in each company's help pages. ChatGPT, Gemini and Muse were then tried for real in tests T3 and T5.
 
 | App | Add Join | Add the skill | Check first |
 |---|---|---|---|
 | **Claude** | Connectors, then Add custom connector | Upload the Claude package in the skills settings. Code execution must be on | A free account gets one custom connector |
-| **ChatGPT** | On the web: Plugins, Add, Add custom MCP server | Plugins, Skills, Add, Upload from your computer. If that's missing, paste the skill text into a Project's instructions | Join worked on a free account. The skill upload is not tested, and your plan may not offer it |
-| **Gemini** | On the web: open `gemini.google.com/customize/connectors`, then **+ Custom**. Work accounts don't have it | On the web: Skills, Create, Upload, with the Gemini package | 18+, personal account, English, History on. Google says US only, but it worked for a tester in Canada |
+| **ChatGPT** | On the web: Plugins, Add, Add custom MCP server | Plugins, Skills, Add, Upload from your computer. If that's missing, paste the skill text into a Project's instructions | Both worked in our tests, with Join on a free account, though OpenAI's help lists only business and education plans |
+| **Gemini** | On the web: open `gemini.google.com/customize/connectors`, then **+ Custom**. Work accounts don't have it | On the web: Skills, Create, Upload, with the file `SKILL.md`. A zip doesn't work | 18+, personal account, English, History on. Google says US only, but it worked for a tester in Canada |
 | **Muse** | Ask Muse to create a custom connector for the address | Attach or paste the skill, and ask Muse to save it | Signing in currently fails unless the link is corrected by hand. Once connected, it lasted overnight |
 
 The address is the same in every app: `https://mcp.getjoin.ai/mcp`. The app then opens the noBGP sign-in
 page, where the person signs in or creates an account. They should choose **the email address that was
 invited**.
 
-**In Gemini, put `@join` in the message**, as in "@join Open our family tree". Without it, Gemini didn't use Join
-in our test, even when the message named it. We don't know yet whether every message needs it, so include it
-each time.
+**In Gemini, add the skill before you start.** With it, "Open our family tree" is enough. Without it, Gemini ignored Join
+in our test unless the message included `@join`.
 
 ---
 

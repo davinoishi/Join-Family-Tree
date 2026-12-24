@@ -129,20 +129,22 @@ The same instructions ship to all four. How they're installed differs, and so do
 | App | Join connection | Skill | Risk |
 |---|---|---|---|
 | **Claude** | Custom connectors on every plan. Free accounts get one. Join's site says it's also in Claude's connector directory, which we haven't confirmed | Upload on every plan, with code execution turned on | Low |
-| **ChatGPT** | **Worked on a free account** on 23 December 2026, though OpenAI lists custom servers only for Business, Enterprise and Edu. Web only to add | OpenAI's help page lists only Business, Enterprise, Healthcare and Edu. Third-party guides report it on personal plans | Medium |
-| **Gemini** | Custom apps: Google says US only, 18+, personal account, History on, English. Worked for a tester in Canada on a paid personal account, whose registered country isn't known. Added on the web, then usable on mobile | Upload `SKILL.md`, a folder or a zip on the web. Google's pages disagree on whether a paid plan is needed | Medium |
-| **Muse** | Meta lets users ask Muse to build a custom connector. Works with Join, but the sign-in link has to be corrected by hand. Developers have reported connections dropping after about an hour. Ours lasted overnight | No official upload found. A pasted or attached skill works for the session, and Muse has offered to save it | **High** |
+| **ChatGPT** | **Worked on a free account** on 23 December 2026, though OpenAI lists custom servers only for Business, Enterprise and Edu. Web only to add | **Upload worked** on 24 December 2026, though OpenAI's help page lists only Business, Enterprise, Healthcare and Edu | Low |
+| **Gemini** | Custom apps: Google says US only, 18+, personal account, History on, English. Worked for a tester in Canada on a paid personal account, whose registered country isn't known. Added on the web, then usable on mobile | **`SKILL.md` on its own worked. A zip didn't**: Gemini read it but couldn't install it. Tested on a paid personal account | Medium |
+| **Muse** | Meta lets users ask Muse to build a custom connector. Works with Join, but the sign-in link has to be corrected by hand. Developers have reported connections dropping after about an hour. Ours lasted overnight | **Worked** from `SKILL.md`. Not checked yet: whether it's still there in a new chat on another day | **High** |
 
 What this means for the design:
 
 - **The skill text must stand alone.** Where there's no skill upload, the user pastes the same text into a
   project or a chat.
-- **Two packages.** Claude expects the zip to contain the skill's folder. Gemini expects `SKILL.md` at the
-  top of the zip.
+- **Everything essential goes in one file.** Gemini installs only `SKILL.md`, so it never gets a `references` folder.
+  Extra reference files can help in the other apps, but no rule or step may exist only there.
+- **One package and one file.** A zip with the skill's folder for Claude and ChatGPT, and `SKILL.md` for Gemini and Muse.
 - **Few writes.** Gemini asks the user to confirm every write, and ChatGPT may ask. Saving one fact should
   take one write (E7).
-- **Gemini needs `@join`.** In the first test it didn't use Join until the prompt included that. The skill
-  can't be relied on to fix this until T5 shows that it does, so the setup guide and every Gemini example must include it.
+- **The skill removes Gemini's need for `@join`.** Without a skill, Gemini didn't use Join until the prompt included it.
+  With the test skill installed, "Open our test family tree" was enough. So relatives install the skill first, and
+  `@join` is only for when something goes wrong. The skill's text must name the Join tools and say when to use them.
 - **Country limits may apply.** Google says that Gemini's custom apps are US only, but one worked for a tester in
   Canada. The setup guide should say "look for **+ Custom**" and warn that it may be missing.
 
@@ -311,7 +313,7 @@ README.md            what it is, setup for each app, privacy in plain words
 LICENSE              MIT, already in the repository
 skill/join-family-tree/
   SKILL.md           the instructions, usable on their own
-  references/        research guide, data format, privacy rules, noBGP tool notes
+  references/        longer guides. Optional extras, because Gemini doesn't get them
 scripts/             build the packages, check a tree, export GEDCOM
 examples/            one invented family
 docs/                this document and the user workflows

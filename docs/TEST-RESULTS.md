@@ -8,7 +8,7 @@ Results of the tests in [PRD section 11](PRD.md). All data is invented.
 | T2 Photos | iPhone browser: 3 photos and a video arrived complete, but an upload replaces a file with the same name, see below. Still to do: 20 files at once, and Android | 23 Dec 2026 |
 | T3 Four apps | **Passed for ChatGPT, Gemini and Muse**: each can read, edit and still connect a day later. Muse's sign-in link has to be corrected by hand. Gemini needs `@join` and a personal account. Claude passed in Claude Code through noBGP's own address, also a day later. Join's address is not tested in Claude | 24 Dec 2026 |
 | T4 Collision | Partly passed, with one account | 23 Dec 2026 |
-| T5 Skill install | Ready to try. The test skill and steps are in [tests/skill-install](../tests/skill-install/README.md) | |
+| T5 Skill install | **Passed in ChatGPT, Gemini and Muse.** Gemini takes `SKILL.md` and not a zip. Claude: no separate result recorded | 24 Dec 2026 |
 | T6 Size | **Passed with a changed index.** The first design would have failed, see below. Measured from Claude Code only | 24 Dec 2026 |
 | T7 Join apps | Waiting: Join isn't installed on a test device yet. Join's public pages don't mention shared drives | |
 
@@ -194,3 +194,19 @@ in. Written as short rows, it's also half the size:
 - **Not tested:** whether ChatGPT, Gemini and Muse handle an index this long, and how well they look things up in it.
 - **Makes E7 harder:** birth and death years and the new links are in both the household and the index, so changing them takes
   two writes. That has to be settled in the data format.
+
+## 24 December 2026: installing a skill
+
+A small test skill that only reads ([steps](../tests/skill-install/README.md)) was installed in each app. The only message was
+"Open our test family tree", which doesn't mention Join. The tester reports that all of them passed.
+
+| App | Installed from | Result |
+|---|---|---|
+| **ChatGPT** | The upload worked | Passed |
+| **Gemini** | `SKILL.md`. It read the zip but couldn't install it | Passed **without `@join`** |
+| **Muse** | The skill file | Passed |
+
+- **A skill fixes Gemini's biggest problem.** Without one, it ignored Join unless the message included `@join`.
+- **The real skill has to fit in one file**, because Gemini doesn't take a zip with extra files.
+- Not recorded: the exact answers, the menu names, whether the ChatGPT account was the free one used before, and Claude.
+- Not tested: whether each app still has the skill on another day, and whether it follows a much longer one.
