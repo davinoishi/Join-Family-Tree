@@ -265,3 +265,13 @@ it's still assumed. The menu steps are back as a fallback, and a check now fails
 **The skill works in Muse and Gemini, same day.** By Davin's report, and by what's on the drive: Muse added Vasco, Gemini added Celeste, each in the household and
 the index, and the checker finds no problems in 18 people. Rosa's file has the same `sha256` as before (`694b508b`), so "delete the 1921 date" changed nothing. The worry that a 22,000-byte
 skill is too long is settled for these two. ChatGPT waits, because its free account hit the file upload limit, which nobody had thought of as a cost of installing a skill.
+
+**A photo that was "filed" and wasn't, same day.** Davin reported the photo uploaded and filed with Muse. The upload is there, so the corrected link does work after sign-in, which was
+assumed until now. But `filed` holds only the example photo, `photos.json` is byte for byte the same (`216c630b`), and the upload is still in Leo's folder, 9 minutes
+later. NOT SETTLED: either Muse was waiting for something, or it claimed a save that didn't happen. Join's `call_list` shows only one's own calls, so it can't tell. What the
+skill got wrong either way: its filing steps ended with a delete and never asked for a last look at the drive. They do now. Worth keeping: the drive was
+checked before the test was called a pass. The person's report and the drive disagreed, and only the drive was right.
+
+**Correction to "A photo that was filed and wasn't", same day: Muse did nothing wrong.** Davin's screenshot shows its last message: it found the photo, said that it can't view it, and asked
+who, when and where "before I file it". That's the skill's step 4. WRONG THEORY, though only ever listed as a possibility: that Muse claimed a save that didn't happen. The
+final look at the drive stays in the skill, but no failure called for it. Filing itself is still untested.

@@ -252,3 +252,14 @@ The five messages from the [test page](../tests/skill/README.md). The tester rep
 - Both apps saved a first name without a surname, as the message gave it. The skill now says to ask once.
 - Not tested: filing a photo from an app. Not recorded: the exact answers, and how often each app asked for approval.
 - **For the setup guide:** installing a skill in ChatGPT counts as a file upload, and a free account can run out.
+
+### A photo from upload to filed, Muse, same day
+
+**Not passed yet.** The corrected link works: `IMG_3261.heic` (3,237,389 bytes) arrived in Leo's folder. The tester understood that Muse had filed it. The drive says otherwise,
+checked three times, the last about 9 minutes after the upload: no copy in `filed`, no line in `photos.json`, and the upload still in place.
+Nothing was lost.
+
+- **Muse was waiting, as the skill asks.** Its message, seen afterwards: it found one photo of about 3.2 MB, said that it can't view uploads, and asked who else is in it, and
+  when and where it was taken. It never said that the photo was filed. The question hasn't been answered yet, so filing is still to be tested.
+- **Changed anyway:** the skill now ends with a fresh look at the drive, and must say "not filed yet" while it's waiting. Not tested.
+- iPhone photos can arrive as `.heic`. Nothing in the skill depends on the type, but some computers and browsers can't show it.

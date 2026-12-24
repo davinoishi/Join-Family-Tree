@@ -135,6 +135,8 @@ copy to the chat only if you need to read it. **Never send a photo to the drive 
    3. `fs_stat` the copy. Its size must match the upload's. If it doesn't, leave the upload alone and say so.
    4. When the batch is copied, add all the lines to `/photos.json` in one save.
    5. Only then `fs_delete` the uploads that were filed, one file at a time. Never a folder.
+   6. **Look before you say it's done:** `fs_list` the upload folder, and read `/photos.json` again. Then say how many were filed, their new names, and how many are
+      still waiting. A photo without a line in `/photos.json` isn't filed. If you're waiting for an answer or an approval, say "not filed yet" and what you need.
 
 ## Research someone
 
