@@ -6,10 +6,10 @@ Results of the tests in [PRD section 11](PRD.md). All data is invented.
 |---|---|---|
 | T1 Two accounts | Passed: invited, accepted, and an edit from the invited side was read by the Keeper. Assumes that Muse was signed in with the invited account, which the drive doesn't show | 23 Dec 2026 |
 | T2 Photos | iPhone browser: 3 photos and a video arrived complete, but an upload replaces a file with the same name, see below. Still to do: 20 files at once, and Android | 23 Dec 2026 |
-| T3 Four apps | Claude Code: read and edit work. Muse: editing works and the connection lasted overnight, but sign-in needs the link corrected by hand, see below. ChatGPT: passed. Gemini: editing works on a paid personal account when the prompt includes `@join`, not available on a work account. Next-day check still to do, see below. The Claude app: not started | 24 Dec 2026 |
+| T3 Four apps | **Passed for ChatGPT, Gemini and Muse**: each can read, edit and still connect a day later. Muse's sign-in link has to be corrected by hand. Gemini needs `@join` and a personal account. Claude passed in Claude Code through noBGP's own address, also a day later. Join's address is not tested in Claude | 24 Dec 2026 |
 | T4 Collision | Partly passed, with one account | 23 Dec 2026 |
-| T5 Skill install | Not started | |
-| T6 Size | Not started. The test tree has 11 people | |
+| T5 Skill install | Ready to try. The test skill and steps are in [tests/skill-install](../tests/skill-install/README.md) | |
+| T6 Size | **Passed with a changed index.** The first design would have failed, see below. Measured from Claude Code only | 24 Dec 2026 |
 | T7 Join apps | Waiting: Join isn't installed on a test device yet. Join's public pages don't mention shared drives | |
 
 ## 23 December 2026: setup and safe editing
@@ -152,16 +152,45 @@ the Google Play page mentions a shared drive, so uploading to the family's drive
 
 ## 24 December 2026: do the connections last overnight?
 
-Each app was asked to read the tree again, about 24 hours after its first edit, without reconnecting.
+Each app was asked to read the tree again, about 24 hours after its first edit, without reconnecting. All three
+could.
 
 | App | Result |
 |---|---|
 | **ChatGPT** | **Yes.** It read both files. It also reported Gemini's entry in the `changes` list, which was added after ChatGPT's last read, so this was a fresh read |
 | **Muse** | **Yes.** It read `index.json` correctly. Asked again for the `changes` list, it gave all three entries, two of which were added after its own edit, so this was a fresh read |
-| **Gemini** | **Not tested yet.** Both tries were made on a work account by mistake, where Join was never added |
+| **Gemini** | **Yes, on the personal account.** In a new chat it listed all three entries correctly. Two earlier tries were made on a work account by mistake, where Join was never added |
 
 **What a wrong account looks like in Gemini.** It doesn't say so. It answered "I don't have access to an active
 connection", then searched Google Drive and treated `@join` as ordinary words. The connector page showed no Join and no
 **+ Custom**. A relative with two Google accounts could easily end up here, so the guide says to check the account first.
 
 Reports of Muse connections dropping after about an hour did not show up here.
+
+## 24 December 2026: a tree of 500 people
+
+[make_tree.py](../tests/size/make_tree.py) made 500 invented people in 131 households. They were put in their own folder on
+the test drive.
+
+**The first design had a gap that a small tree hid.** Each household lists its children, but nothing on a person says which
+household their parents are in. With four households, an AI can open them all. With 131, starting from someone's own
+household, it would open about 62 on average before the right one. That fails the limit of four reads.
+
+**The fix is in the index.** Each person's line now also gives their parents' household and the households they're a partner
+in. Written as short rows, it's also half the size:
+
+| People | First design | New index |
+|---|---|---|
+| 100 | 11,940 bytes, 1 read | 6,577 bytes, 1 read |
+| 500 | 58,209 bytes, 2 reads | 30,610 bytes, 1 read |
+| 1,000 | 116,058 bytes, 4 reads | 60,677 bytes, 2 reads |
+| 2,000 | 231,684 bytes, 8 reads | 120,575 bytes, 4 reads |
+
+- **Tried on the drive:** a script picked a person and kept the answer hidden. Claude found their known grandparents
+  correctly from one read of the new index. A full answer with sources takes one more read for each household involved.
+- **`fs_grep` can't search a shared drive**, only computers. So the index is the only quick way to find a person.
+- 67 names belong to more than one person in this tree, so the skill must show years and parents when it asks "which one?"
+- 500 people nearly fill one read (30,610 of 32,768 bytes). Longer names would need two.
+- **Not tested:** whether ChatGPT, Gemini and Muse handle an index this long, and how well they look things up in it.
+- **Makes E7 harder:** birth and death years and the new links are in both the household and the index, so changing them takes
+  two writes. That has to be settled in the data format.

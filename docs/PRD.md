@@ -262,7 +262,8 @@ shape:
 ```text
 family-tree/                   the shared drive
   tree.json                    tree name, format version, Keeper, settings
-  index.json                   one line per person: id, name, years, living, needs review
+  index.json                   one short line per person: id, name, years, living, needs review,
+                               the household of their parents, and the households they're a partner in
   families/F-7K3Q.json         one household: a couple, their children, and all their facts
   sources/S-M2XD.json          one record: citation, link, excerpt, how it was read
   stories/                     memories and longer writing, as Markdown
@@ -276,7 +277,9 @@ family-tree/                   the shared drive
 | One file per household, not per person | Most additions touch one household, so they take one write. It also matches the genealogist's "family group sheet" |
 | A person's ID contains their file, such as `F-7K3Q.2` | Any reference leads straight to the right file. IDs never change, even when new parents are found |
 | Random IDs, created with `create_only` | Two relatives adding people at once can't collide |
-| Household and source files stay under 32 KB | That's one read. A larger household moves its longer text to `stories`. The index may take two or three reads for a big tree |
+| Household and source files stay under 32 KB | That's one read. A larger household moves its longer text to `stories`. The index holds about 500 people per read |
+| The index links each person to their parents' household and their own | Without this, finding someone's parents could mean opening every household. Found in test T6 |
+| The index is short rows, not named fields | Half the size: 61 bytes a person against 116 |
 | `index.json` can be rebuilt from the other files | If it's ever damaged, nothing is lost |
 
 A fact is a list of claims, so disagreement has somewhere to live:
@@ -331,7 +334,8 @@ Each one could change the design, so they come first. All use an invented family
 **T7 waits for the Join apps to be installed on test devices.** It doesn't hold up building, because version 1 relies on
 the browser (T2), but it has to be done before version 1.0 is released.
 
-**If Muse fails T3,** the other three ship as supported and Muse is labelled experimental, with the reason.
+**T3 passed for ChatGPT, Gemini and Muse** on 24 December 2026. Muse's sign-in link still has to be corrected by hand. Until
+that's fixed, Muse is labelled experimental, with the reason.
 
 ## 12. How we'll know it works
 

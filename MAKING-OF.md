@@ -196,3 +196,19 @@ never added. WRONG THEORIES: a missing `@join`, a dropped connection, a name typ
 "shared drive". Claude wrote two failures into the results and was ready to call Gemini experimental. What gave it away was the
 connector page: no Join and no **+ Custom**, exactly what the work account had shown the day before. Lesson: check which
 account is signed in before looking for a cause. Gemini gives no hint, so the guide now puts that check first.
+
+**Gemini passes on the right account, same day.** In a new chat on the personal account it listed the three entries. So all three outside
+apps held their connections for a day, and T3 is done except for Join's own address in Claude, which Davin chose not to add. Muse
+works, but a relative can't be asked to edit a sign-in link, so it stays experimental until that's fixed. Assumed: that nobody
+reconnected Gemini first. Davin was asked not to, and hasn't said either way.
+
+**500 people broke the design on paper, same day.** T6 was meant to measure file sizes. While writing the generator, Claude looked at
+how the test tree's files link up and found that Rosa's household doesn't say who her parents' household is. With 11 people nobody
+noticed, because every file gets read anyway. With 131 households it means opening 62 on average. The PRD said "any reference leads straight to the
+right file", which is true for references that exist. Fix: two links per person in the index, in short rows. It fell from 58,209
+to 30,610 bytes, so 500 people fit in one read. Checked blind: the script hid the answer, Claude read one file and named both
+grandparents correctly. Cost: more facts live in two places, so E7's "one fact, one write" gets harder. Still open.
+
+**Test skill for T5, same day.** It only reads, and it answers in three fixed lines so that a pass is easy to see. The prompt, "Open our test family
+tree", doesn't name Join on purpose: that's how a relative talks, and it shows whether a skill removes Gemini's need for `@join`.
+Written, not installed anywhere yet. The upload problem was reported to noBGP through its feedback tool.
