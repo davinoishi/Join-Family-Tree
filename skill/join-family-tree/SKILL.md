@@ -81,7 +81,8 @@ If a setup stopped halfway, `whoami` and `network_list` show what exists. Finish
 2. Show what you'll save, one line per fact, with how sure it is and who said so. Point out anything that disagrees with the tree.
 3. After a yes, save as described in "Saving". Group the changes into as few saves as you can, because some apps ask about each one.
 4. Longer memories go in a story. Save the story first, then add its file name to `stories` on each person it's about.
-5. If someone would be over 90 and no death is known, ask whether they've died. "Before 2003" is a useful answer.
+5. Save names as they were given. If a surname is missing, ask for it once. Never fill it in from the parents.
+6. If someone would be over 90 and no death is known, ask whether they've died. "Before 2003" is a useful answer.
 
 What a relative tells you is `unproven`, with `told by` and their name as the source. The exception is something they know first-hand, such as who their own
 parents are or what their mother's job was: that can be `confirmed`. Birth, death, baptism, burial and marriage always need a record.
@@ -112,10 +113,12 @@ copy to the chat only if you need to read it. **Never send a photo to the drive 
 
 1. Make their own folder, `/upload-here/<name>`, in small plain letters. Everyone has their own, because an upload replaces a file with the same
    name without a warning.
-2. Give the steps, with `files_url` from `network_list` as the link:
-   > 1. Open [the family's files] and sign in to noBGP.
-   > 2. Open **upload-here**, then **leo**.
-   > 3. Upload the photos, and tell me when they're there.
+2. Give the steps. The link is `https://app.nobgp.com/networks/<network ID>/files/upload-here/<name>`, with the network's ID filled in. Never give the
+   `files_url` from `network_list`: it's for programs, and a browser only shows "Unauthorized".
+   > 1. Open [your folder] and sign in to noBGP with the address that was invited.
+   > 2. Upload the photos, and tell me when they're there.
+   >
+   > If the link doesn't open the folder: go to app.nobgp.com, then Networks, your family's network, Files, **upload-here**, **leo**.
    >
    > Phone photos usually contain the place where they were taken, and everyone in the tree can read it. If you'd rather not share that, turn off
    > location in the photo picker first. The date stays.
@@ -178,8 +181,8 @@ List the people with `R` in the index, and show both sides with their sources an
 
 ## Copies, imports and leaving
 
-- **Copy:** Join isn't a backup. If `last_copy` in `tree.json` is missing or over a month old, remind the Keeper once per conversation. They download the files from
-  `files_url`. When they say it's done, save the date. At the same time, add up the sizes from `fs_list` of `/filed`. Free storage is 10 GB:
+- **Copy:** Join isn't a backup. If `last_copy` in `tree.json` is missing or over a month old, remind the Keeper once per conversation. They download the files at
+  `https://app.nobgp.com/networks/<network ID>/files`. When they say it's done, save the date. At the same time, add up the sizes from `fs_list` of `/filed`. Free storage is 10 GB:
   say so when more than 8 GB is used. Never delete to make room.
 - **Export a branch:** write GEDCOM 5.5.1 in the chat. Use preferred claims, and put the status in a note when it isn't `confirmed`. Ask about living people. The
   default is to leave them out.

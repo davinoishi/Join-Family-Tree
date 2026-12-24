@@ -255,3 +255,13 @@ breaks the example 24 ways (24 noticed).
   although the skill has the right one. The add steps now say it too.
 - Not tried: setup, invitations, research, import, export, merging, and whether the apps accept a skill this long.
 - The first test tree, with the entries from Muse, ChatGPT and Gemini, was copied to `old-tests/tree-1` on the test drive before the example replaced it.
+
+**Correction to "The skill, first version", same day: `files_url` isn't a link for people.** WRONG: "`network_list` gives a direct link to the family's files, so the upload
+steps lost three clicks." Claude read the field's name, put it in the skill in place of menu steps that had worked, and never opened it. Davin got
+"Unauthorized" in both Muse and Gemini. One signed-out `curl` shows why: `401` with `www-authenticate: Bearer`. The web app's own code has the real page,
+`app.nobgp.com/networks/<ID>/files/<folder>`, which even opens the right folder. Opened in a browser this time: it leads to sign-in and is set to return there. After sign-in
+it's still assumed. The menu steps are back as a fallback, and a check now fails if the skill links anywhere else.
+
+**The skill works in Muse and Gemini, same day.** By Davin's report, and by what's on the drive: Muse added Vasco, Gemini added Celeste, each in the household and
+the index, and the checker finds no problems in 18 people. Rosa's file has the same `sha256` as before (`694b508b`), so "delete the 1921 date" changed nothing. The worry that a 22,000-byte
+skill is too long is settled for these two. ChatGPT waits, because its free account hit the file upload limit, which nobody had thought of as a cost of installing a skill.

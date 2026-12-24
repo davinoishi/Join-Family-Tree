@@ -235,3 +235,20 @@ death, so she'd have counted as living.
 - **This is a weak test.** Whoever writes the instructions knows what they mean. The real one is whether ChatGPT, Gemini, Muse and Claude follow them ([steps](../tests/skill/README.md)).
 - Not tried with the skill: setup, invitations, research, import, export and merging. Setup and inviting did work from the chat on 23 December.
 - Not known: whether each app accepts a skill of this length, and whether it reads all of it.
+
+### The skill in the apps, same day
+
+The five messages from the [test page](../tests/skill/README.md). The tester reports that Muse and Gemini worked, apart from the upload link. The drive was read afterwards.
+
+| App | Result | On the drive |
+|---|---|---|
+| **Muse** | Worked. The upload link failed | Added Vasco: household and index both right, unproven, told by Leo |
+| **Gemini** | Worked. The same link failed | Added Celeste the same way, marked living, because no death is recorded |
+| **ChatGPT** | Not installed: the free account reached its file upload limit | |
+
+- **The checker finds no problems** in the 18 people that the two apps left behind. Rosa's file didn't change at all, so neither app deleted or moved a date.
+- **The upload link was the skill's mistake.** It used `files_url`, which is for programs: a browser gets `401 Unauthorized` and no sign-in page. The skill
+  now links to the folder's page in the web app. Checked signed out: it leads to the sign-in page, set to return to that folder. Not checked: the folder itself after signing in.
+- Both apps saved a first name without a surname, as the message gave it. The skill now says to ask once.
+- Not tested: filing a photo from an app. Not recorded: the exact answers, and how often each app asked for approval.
+- **For the setup guide:** installing a skill in ChatGPT counts as a file upload, and a free account can run out.

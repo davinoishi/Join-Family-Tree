@@ -51,6 +51,9 @@ with tempfile.TemporaryDirectory() as tmp:
     test("the household and source examples pass the checker", len(rows) == 16 and not wrong, str(wrong))
     test("Rosa's index line is what her household gives", index["people"][0] == rows["F-7K3Q.2"])
 
+links = set(re.findall(r"https://[a-z.]+", TEXT))
+test("links people only to pages, never to the files address for programs",
+     links <= {"https://mcp.getjoin.ai", "https://app.nobgp.com"}, str(sorted(links)))
 test("tree example has the known format", tree["format"] == check_tree.FORMAT)
 test("index columns match", index["columns"] == check_tree.COLUMNS)
 real = json.loads((ROOT / "examples/example-family/photos.json").read_text(encoding="utf-8"))
