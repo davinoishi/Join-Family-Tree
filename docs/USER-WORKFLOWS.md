@@ -48,7 +48,7 @@ in each company's help pages, and will be tried for real in tests T3 and T5.
 | **Claude** | Connectors, then Add custom connector | Upload the Claude package in the skills settings. Code execution must be on | A free account gets one custom connector |
 | **ChatGPT** | On the web: Plugins, Add, Add custom MCP server | Plugins, Skills, Add, Upload from your computer. If that's missing, paste the skill text into a Project's instructions | Join worked on a free account. The skill upload is not tested, and your plan may not offer it |
 | **Gemini** | On the web: open `gemini.google.com/customize/connectors`, then **+ Custom**. Work accounts don't have it | On the web: Skills, Create, Upload, with the Gemini package | 18+, personal account, English, History on. Google says US only, but it worked for a tester in Canada |
-| **Muse** | Ask Muse to create a custom connector for the address | Attach or paste the skill, and ask Muse to save it | Not proven yet. It may need reconnecting |
+| **Muse** | Ask Muse to create a custom connector for the address | Attach or paste the skill, and ask Muse to save it | Signing in currently fails unless the link is corrected by hand. Once connected, it lasted overnight |
 
 The address is the same in every app: `https://mcp.getjoin.ai/mcp`. The app then opens the noBGP sign-in
 page, where the person signs in or creates an account. They should choose **the email address that was
@@ -134,7 +134,7 @@ each time.
 
 | If this happens | Then |
 |---|---|
-| Gemini answers without looking at the tree | Add `@join` to the message and send it again |
+| Gemini answers without looking at the tree, or says it has no connection | Add `@join` to the message and send it again. If that fails, check that Join is still connected at `gemini.google.com/customize/connectors` |
 | No tree is found | Check whether he accepted, and whether he signed in with the invited address |
 | He belongs to two families' trees | Ask which one, and say its name whenever saving |
 | He isn't in the tree yet | Add him, and link him to someone who is |
@@ -177,32 +177,32 @@ drive, and it can't look at a photo that's stored there. So the original goes in
 copy goes in the chat only if the assistant needs to read it.
 
 1. Leo says "I have some photos of Rosa".
-2. The assistant gives him the steps:
+2. The assistant makes a folder for him, `upload-here/leo`, and gives him the steps:
    > 1. Open the noBGP web app and sign in.
-   > 2. Go to Networks, then your family's network, then Files, then **inbox**.
+   > 2. Go to Networks, then your family's network, then Files, then **upload-here**, then **leo**.
    > 3. Upload the photos, and tell me when they're there.
    >
    > Phone photos and videos usually contain the place where they were taken, and everyone in the tree can read
-   > it. If you'd rather not share that, turn off location when you choose the photos.
+   > it. If you'd rather not share that, turn off location in the photo picker before you upload. The date stays.
    >
    > If one has writing on it, attach it here as well and I'll read it.
 3. Leo says "done". The assistant lists what arrived, and asks about a few at a time: who, when, where.
 4. For a document attached to the chat, it shows its reading, with doubtful words marked, and Leo corrects it.
-5. It files each original in `media`, checks that the copy is complete, links it to the right people, and
-   then clears it from `inbox`.
+5. It files each original in `filed` under a new, unique name, checks that the copy is complete, links it to the
+   right people, and then clears it from `upload-here`.
 
 **Uploading from the Join apps isn't confirmed yet.** Until test T7 shows that they can open the family's drive, use the
-browser. The exact steps for leaving out the location, on each phone, also still have to be tried.
+browser. Leaving out the location worked on an iPhone. Android still has to be tried.
 
-**Finished when:** `inbox` is empty, and each photo is linked to someone or listed as "who is this?".
+**Finished when:** `upload-here` is empty, and each photo is linked to someone or listed as "who is this?".
 
 | If this happens | Then |
 |---|---|
-| The photos were put in `media` instead of `inbox` | Treat them as new: ask about them, then file them |
+| The photos were put somewhere other than `upload-here` | Treat them as new: ask about them, then file them |
 | Nobody knows who's in the photo | File it as unknown and offer it to other relatives later |
 | The upload doesn't work on a phone | Try a computer, or send the photos to Ana |
-| Two files have the same name | Keep both, under different names |
-| The copy doesn't match the original | Leave the original in `inbox` and say so |
+| Two files have the same name | An upload **replaces** a file with the same name in the same folder, without a warning. That's why each relative has their own folder, and filed photos get new names |
+| The copy doesn't match the original | Leave the original in `upload-here` and say so |
 | The drive is nearly full | Say how much is used and what the choices are. Never delete to make room |
 
 ## 6. Research a person
@@ -277,7 +277,7 @@ Whether a whole folder can be downloaded at once is still to be checked, as part
 
 **Who:** Ana. Up to 200 people in version 1.
 
-1. Ana exports a GEDCOM file from her old program and uploads it to `inbox`.
+1. Ana exports a GEDCOM file from her old program and uploads it to `upload-here`.
 2. The assistant reads it and reports: how many people, how many are living, how many facts have no source.
 3. It imports one branch at a time, and can continue later from where it stopped.
 4. Facts without a source come in as **unproven**, with "from the imported file" as the source.

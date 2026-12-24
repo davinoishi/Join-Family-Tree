@@ -94,7 +94,7 @@ Checked in noBGP's docs on 23 December 2026. "Documented" means the docs say so 
 | Unlimited relatives | Members are unlimited on every plan, with no per-person charge | Documented |
 | Invitations from chat | `org_invite_create`. Link lasts 7 days and works only for the invited email address | Documented |
 | Safe editing by two people | `fs_edit` refuses the write if the file changed meanwhile. `create_only` never replaces a file | Documented |
-| Photo upload in a browser | noBGP web app: Networks, the network, Files | Works for photos and a video (tested). Which phones work isn't recorded yet |
+| Photo upload in a browser | noBGP web app: Networks, the network, Files | Works from a browser on an iPhone (tested). **An upload replaces a file that has the same name.** Android is untested |
 | **Shared drive in the Join apps** | Join has apps for Mac (macOS 26 or later), Windows and Android. The iPhone app is "coming soon". Join's site and its Google Play page describe files on your own devices and don't mention a shared drive | **Unknown.** Test T7 |
 | **Photo upload from a chat** | **Not available for shared drives.** See below | Gap |
 | **AI looking at a photo on the drive** | **Not practical.** Files are read as text in 32 KB pages, and `fs_export_file` works only on a computer | Gap |
@@ -106,7 +106,7 @@ writing the file out as text, which noBGP estimates at about 480,000 tokens per 
 move a file properly from a chat (`fs_import_file`) or a file picker (`fs_write` with `transfer: "page"`)
 work only when the destination is a computer. Version 1 works around it:
 
-1. The original goes to the drive's `inbox` folder through a browser.
+1. The original goes to that person's folder in the drive's `upload-here`, through a browser.
 2. If the AI needs to read the picture, the user also attaches it to the chat.
 
 ### Changes that would help, for the noBGP team
@@ -118,6 +118,7 @@ work only when the destination is a computer. Version 1 works around it:
 5. Let an invited person finish without setting up a computer.
 6. Send invitations made through Join under Join's name. Whether that already happens is being tested.
 7. Show a family's shared drive in the Join apps, with upload, for a person who has added no computer.
+8. When an uploaded file has the same name as an existing one, keep both or ask. Today the new one replaces it, without a warning.
 
 Version 1 doesn't wait for these.
 
@@ -130,7 +131,7 @@ The same instructions ship to all four. How they're installed differs, and so do
 | **Claude** | Custom connectors on every plan. Free accounts get one. Join's site says it's also in Claude's connector directory, which we haven't confirmed | Upload on every plan, with code execution turned on | Low |
 | **ChatGPT** | **Worked on a free account** on 23 December 2026, though OpenAI lists custom servers only for Business, Enterprise and Edu. Web only to add | OpenAI's help page lists only Business, Enterprise, Healthcare and Edu. Third-party guides report it on personal plans | Medium |
 | **Gemini** | Custom apps: Google says US only, 18+, personal account, History on, English. Worked for a tester in Canada on a paid personal account, whose registered country isn't known. Added on the web, then usable on mobile | Upload `SKILL.md`, a folder or a zip on the web. Google's pages disagree on whether a paid plan is needed | Medium |
-| **Muse** | Meta lets users ask Muse to build a custom connector. Sign-in with Join is unproven, and developers have reported connections dropping after about an hour | No official upload found. A pasted or attached skill works for the session, and Muse has offered to save it | **High** |
+| **Muse** | Meta lets users ask Muse to build a custom connector. Works with Join, but the sign-in link has to be corrected by hand. Developers have reported connections dropping after about an hour. Ours lasted overnight | No official upload found. A pasted or attached skill works for the session, and Muse has offered to save it | **High** |
 
 What this means for the design:
 
@@ -183,15 +184,16 @@ checks them again.
 
 | ID | Requirement | Priority |
 |---|---|---|
-| P1 | Give the user exact steps for uploading to `inbox`, for a phone and a computer | Must |
-| P2 | List what's new in `inbox`, ask who, when and where, then file it and link it to people | Must |
-| P3 | Copy, check the copy, then delete the `inbox` original. Never the other way round | Must |
+| P1 | Give the user exact steps for uploading to their own folder in `upload-here`, for a phone and a computer | Must |
+| P2 | List what's new in `upload-here`, ask who, when and where, then file it and link it to people | Must |
+| P3 | Copy, check the copy, then delete the `upload-here` original. Never the other way round | Must |
 | P4 | Transcribe a document that the user attaches to the chat, and mark unreadable words | Must |
 | P5 | Never send a photo as text through the chat | Must |
 | P6 | Say how much of the storage limit is used when it passes 80% | Should |
 | P7 | Before the first upload, warn that phone photos and videos usually carry the place where they were taken, and give the steps to leave it out | Must |
 | P8 | Uploading works from the Join apps, on a computer and a phone, as well as in a browser | Must, once T7 shows that it's possible |
-| P9 | Find new files that were put straight into `media`, and treat them like files in `inbox` | Must |
+| P9 | Find new files that were put straight into `filed`, or anywhere outside `upload-here`, and treat them like files in `upload-here` | Must |
+| P10 | One person's upload can never replace another's. Each relative uploads to their own folder, such as `upload-here/leo`, which the skill makes first. Filed photos get a unique name, such as `M-6H2K.jpeg`, that no camera would use | Must |
 
 ### Research
 
@@ -264,12 +266,13 @@ family-tree/                   the shared drive
   families/F-7K3Q.json         one household: a couple, their children, and all their facts
   sources/S-M2XD.json          one record: citation, link, excerpt, how it was read
   stories/                     memories and longer writing, as Markdown
-  media/                       filed photos and documents
-  inbox/                       new uploads, waiting to be filed
+  filed/                       photos and documents that the assistant has named and linked
+  upload-here/<person>/        new uploads, waiting to be filed, one folder per relative
 ```
 
 | Choice | Reason |
 |---|---|
+| The upload folder is called `upload-here`, and no folder is called "media" or "photos" | In testing, folders named `inbox` and `media` were tried, and photos went into `media` twice, because that seemed the reasonable place for photos |
 | One file per household, not per person | Most additions touch one household, so they take one write. It also matches the genealogist's "family group sheet" |
 | A person's ID contains their file, such as `F-7K3Q.2` | Any reference leads straight to the right file. IDs never change, even when new parents are found |
 | Random IDs, created with `create_only` | Two relatives adding people at once can't collide |
@@ -318,12 +321,15 @@ Each one could change the design, so they come first. All use an invented family
 | Test | Question | Passes when |
 |---|---|---|
 | **T1** Two accounts | Can a second person accept an invitation, connect and edit the drive without the Join desktop app? | Both accounts read each other's changes |
-| **T2** Photos | Can someone upload 20 phone photos to `inbox` in a browser, on iPhone and Android? | All 20 arrive with matching sizes |
+| **T2** Photos | Can someone upload 20 phone photos to `upload-here` in a browser, on iPhone and Android? | All 20 arrive with matching sizes |
 | **T3** Four apps | Can each app sign in to Join, read `index.json` and make one edit? | It works in all four, and still works the next day |
 | **T4** Collision | What happens when two people edit one household at the same moment? | Neither change is lost |
 | **T5** Skill install | Can the skill be installed on a personal plan in each app? | Exact steps and plan recorded for each |
 | **T6** Size | How do 500 invented people behave? | A question about one person needs four reads or fewer |
 | **T7** Join apps | In Join for Mac, Windows and Android (and iPhone when it's out), can an invited relative open the family's drive and upload a photo? Does installing Join add their computer to the family's organization? | A photo arrives complete from a computer and a phone, and the family's organization still has no computers |
+
+**T7 waits for the Join apps to be installed on test devices.** It doesn't hold up building, because version 1 relies on
+the browser (T2), but it has to be done before version 1.0 is released.
 
 **If Muse fails T3,** the other three ship as supported and Muse is labelled experimental, with the reason.
 
@@ -343,11 +349,11 @@ measurements.
 
 ## 13. Stages
 
-1. **Prove it:** tests T1 to T7, and a short report of the results.
+1. **Prove it:** tests T1 to T6, and a short report of the results.
 2. **Define it:** the data schema and the invented example family.
 3. **Build it:** the skill, tried on each app as it's written.
 4. **Try it:** five volunteer families.
-5. **Release it:** version 1.0, with setup guides for each app.
+5. **Release it:** test T7, then version 1.0, with setup guides for each app.
 
 ## 14. Risks
 
@@ -358,6 +364,7 @@ measurements.
 | Uploading photos in a browser is too awkward | Test T2 early. Ask noBGP for the upload page on shared drives |
 | An AI ignores the skill's rules | Keep the rules few and near the top. Test each release on all four apps with the same script |
 | An AI app changes its rules or plans | "Last checked" dates, and the skill text works when pasted |
+| Two relatives upload different photos with the same name, such as `IMG_0412.jpeg`, and one is lost | A folder per relative and unique names for filed photos (P10). Within one person's folder it can still happen, so file uploads promptly |
 | Photos give away where living relatives live | Warn before the first upload (P7). The skill can't remove it, because its file tools only edit text |
 | The Keeper dies or loses the account | A second Owner, and a downloaded copy |
 | noBGP changes or closes Join | Plain files and GEDCOM export, so the family can leave |

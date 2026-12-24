@@ -5,12 +5,12 @@ Results of the tests in [PRD section 11](PRD.md). All data is invented.
 | Test | Status | Date |
 |---|---|---|
 | T1 Two accounts | Passed: invited, accepted, and an edit from the invited side was read by the Keeper. Assumes that Muse was signed in with the invited account, which the drive doesn't show | 23 Dec 2026 |
-| T2 Photos | Partly passed: 13 photos and a video arrived complete. Still to do: 20 files, and which phones work | 23 Dec 2026 |
-| T3 Four apps | Claude Code: read and edit work. Muse: editing works, but sign-in needs the link corrected by hand, see below. Next-day check open. ChatGPT: editing works, next-day check open. Gemini: editing works on a paid personal account when the prompt includes `@join`, not available on a work account, next-day check open. The Claude app: not started | 23 Dec 2026 |
+| T2 Photos | iPhone browser: 3 photos and a video arrived complete, but an upload replaces a file with the same name, see below. Still to do: 20 files at once, and Android | 23 Dec 2026 |
+| T3 Four apps | Claude Code: read and edit work. Muse: editing works and the connection lasted overnight, but sign-in needs the link corrected by hand, see below. ChatGPT: passed. Gemini: editing works on a paid personal account when the prompt includes `@join`, not available on a work account. Next-day check failed twice, cause not known yet, see below. The Claude app: not started | 24 Dec 2026 |
 | T4 Collision | Partly passed, with one account | 23 Dec 2026 |
 | T5 Skill install | Not started | |
 | T6 Size | Not started. The test tree has 11 people | |
-| T7 Join apps | Not started. Join's public pages don't mention shared drives | |
+| T7 Join apps | Waiting: Join isn't installed on a test device yet. Join's public pages don't mention shared drives | |
 
 ## 23 December 2026: setup and safe editing
 
@@ -63,8 +63,7 @@ Connect opened a page that says "Page not found. This page doesn't exist."
 - Both attempts got a new app ID that noBGP accepts, so Muse registers correctly. Only the sign-in link is wrong.
 - **Workaround that works:** in the address bar, change `/oauthorize` to `/oauth2/authorize` and press Enter. The
   person testing signed in this way. It's too awkward to ask of a relative.
-- **Not known:** whether the fault is in Muse itself or in how it saved the connector, and whether
-  the connection lasts until the next day.
+- **Not known:** whether the fault is in Muse itself or in how it saved the connector.
 
 **Muse can edit the tree.** With the test prompt, it added one entry to the `changes` list of a household file at
 18:53 UTC. Read back from the Keeper's account:
@@ -115,7 +114,7 @@ though it named Join. With it, Gemini added its entry at 20:00 UTC. Read back fr
 
 ## 23 December 2026: photos and video
 
-13 photos and one video were uploaded through the noBGP app, straight into `media`. Each file was then copied from
+13 photos and one video were uploaded from an iPhone, straight into `media`. Each file was then copied from
 the drive to another computer and opened there.
 
 - **All 14 are complete.** Every photo has its start and end markers and full camera size, from 3840 x 2160 to
@@ -125,8 +124,45 @@ the drive to another computer and opened there.
 - **12 of the 13 photos and the video still contain the GPS position where they were taken.** All 13 have the date.
   The date helps with a family tree. The place is a privacy problem for living people, and nothing warned about it.
 - The files went into `media`, not `inbox`, so the skill has to look for new files in both.
-- Not recorded: the device and browser used.
+- **This doesn't test the route that relatives will use.** The upload didn't go through a browser. It shows that the
+  drive stores phone photos and video correctly, and that location is kept on this route. A browser may differ in
+  file format, size or location.
+
+### The same test in a browser on the iPhone
+
+Three photos and the video, uploaded through noBGP's web app at 20:22 and 20:23 UTC. They went into `media` again.
+
+- **All four are complete.** One photo had also been uploaded by the first route. Both copies are identical, byte for
+  byte, so the browser doesn't shrink or convert photos any differently.
+- **Turning off location works.** The tester turned it off for the video, and no location is left in it. The date
+  is still there. The first upload of the same video had the location.
+- With location left on, two of the three photos contain it. The third never did.
+- **An upload replaces a file with the same name.** The photo and the video that were already in `media` were
+  replaced: same names, new times, and the video has a new size. The older versions have no copy on the drive.
+  iPhones number photos `IMG_0001` to `IMG_9999`, so two relatives can easily have different photos with
+  one name, and the second upload would destroy the first. Requirement P10 deals with this.
+- **The web app gave no warning** before it replaced them.
+- The tester chose `media` because it seemed the reasonable place for photos. So the folders are being renamed: `inbox`
+  becomes `upload-here`, and `media` becomes `filed`. The test drive still has the old names.
+- Not recorded: the exact labels of the location setting.
 
 **The Join apps are not tested.** Join's site offers Mac, Windows and Android apps, and says iPhone is coming soon.
 It describes seeing files on your own computers and phone, and sending photos to a computer. Neither the site nor
 the Google Play page mentions a shared drive, so uploading to the family's drive from them may not be possible today.
+
+## 24 December 2026: do the connections last overnight?
+
+Each app was asked to read the tree again, about 24 hours after its first edit, without reconnecting.
+
+| App | Result |
+|---|---|
+| **ChatGPT** | **Yes.** It read both files. It also reported Gemini's entry in the `changes` list, which was added after ChatGPT's last read, so this was a fresh read |
+| **Muse** | **Yes.** It read `index.json` correctly. Asked again for the `changes` list, it gave all three entries, two of which were added after its own edit, so this was a fresh read |
+| **Gemini** | **No, twice.** With `@join` in the message, it first said "I don't have access to an active connection". In the second try it searched Google Drive instead, and wrote about "an external `@join` network shared drive" |
+
+**What Gemini's second answer shows.** It treated `@join` as ordinary words, not as the connector. That can happen
+if the connection dropped, or if the name wasn't picked from Gemini's menu. Not known yet: what the
+connector page says about Join, and whether a menu appeared. The words "shared drive" in the prompt may also have sent
+it to Google Drive, but the same words worked on the first day.
+
+Reports of Muse connections dropping after about an hour did not show up here.

@@ -147,3 +147,46 @@ installing Join puts a computer in the family's organization, which S2 forbids.
 **Two rules from the companies' help pages didn't hold.** ChatGPT accepted Join on a free account, and Gemini accepted it for a
 tester in Canada, on an account whose registered country isn't known. The PRD had taken "Business, Enterprise and Edu" and
 "US only" from the help pages.
+
+**Correction, same day: the photo test didn't use the route that relatives will.** The upload came from an iPhone, but not
+through a browser. Claude had assumed the web app, and wrote "uploads already work". What it does show: the drive keeps
+phone photos and video whole. The browser on a phone is still untested, so T2 hasn't passed. Lesson: ask which route a
+tester used before counting the result.
+
+**The Join apps test moved, same day.** Nobody here has Join installed yet, so T7 went from "before building" to "before
+release". Version 1 relies on the browser.
+
+**The browser test passed, and showed that uploads destroy files, same day.** Three photos and the video went up from the iPhone's browser. All
+complete, and one photo matched its earlier copy byte for byte (`4b28dded...`). Location off works: the video has no location
+tags left and went from 10,607,769 to 10,510,124 bytes. The surprise came from reusing the same photos: 16 files on the drive instead of 18,
+because two uploads replaced files with the same name. Fresh photos would have hidden that. The workflow said "Two files have
+the same name: keep both", which the skill can't do, since the upload has already replaced one before the skill looks. Fix: a
+folder per relative in `inbox`, and unique names in `media` (P10). The files also went into `media` a second time, though the
+steps said `inbox`, so "upload to `inbox`" can't be a rule that safety depends on.
+
+**The folder names were the mistake, same day.** The web app replaced the files without a warning. Asked why the photos went into
+`media` twice, Davin said it seemed reasonable. It does: `inbox` made sense only to whoever designed the filing step. So
+`inbox` becomes `upload-here` and `media` becomes `filed`, which leaves one obvious place. Not tested yet with the new names, and
+the test drive still has the old ones. Lesson: a relative reads the folder list, not the instructions.
+
+## Session 3 — 24 December 2026: two connections last overnight, one unclear
+
+Muse and ChatGPT read the tree again about 24 hours later with no new sign-in. The PRD had Muse as the biggest risk, partly
+on developers' reports of connections dropping after an hour. That didn't happen. The two results aren't equally strong: ChatGPT
+reported Gemini's entry, which it had never seen, so it must have read the drive. Muse read `index.json`, which hasn't changed, and
+gave a matching `sha256` (`f600986f`) that it already had from the day before. Claude chose that file for the test, and a
+file that had changed would have been better proof.
+
+Gemini said "I don't have access to an active connection". It's tempting to call that a dropped connection, but it's also what
+a message without `@join` would give, so it's recorded as not settled until it's tried again with `@join`.
+
+**Correction, same day: the Gemini message did include `@join`.** So Claude's easy explanation, a missing `@join`, is wrong. Two are
+left: the connection dropped overnight, or `@join` was plain text and not a link to the connector. The connector page, looked at
+before anyone reconnects, should tell them apart. Gemini is now the least certain of the four apps, not Muse.
+
+**Muse passes, Gemini fails again, same day.** Muse listed all three `changes` entries, two of them newer than its own edit, so that was a
+fresh read. All of T3 is done for Muse except the sign-in link. Gemini, with `@join` in the message, searched Google Drive and
+wrote about "an external `@join` network shared drive": it read the name as plain words. That fits both remaining theories, a
+dropped connection that leaves nothing for the name to point to, or a name that was typed and not picked from a menu. The connector page
+hasn't been looked at yet, and Claude's prompt says "shared drive", which is also a Google Drive term. It worked with those words
+on the first day, so that's a weak suspect.
