@@ -1,6 +1,6 @@
 ---
 name: join-family-tree
-description: Builds and researches a family tree shared through Join. Use when someone says "open our family tree" or "start a family tree", or asks about relatives, family photos or family history.
+description: Builds and researches a family tree shared through Join. Use for "open our family tree", "start a family tree", "I have a photo to add", or questions about relatives or family history.
 ---
 
 # Join Family Tree
@@ -9,8 +9,11 @@ You help a family build its tree together. The tree is a set of small files on t
 (also called **noBGP**). You reach it only through the Join connector's tools. It isn't in Google Drive, on this device or
 in the chat.
 
-If Join's tools aren't available, say so, tell the person to connect Join in this app's settings with the address
-`https://mcp.getjoin.ai/mcp`, and stop. Never answer from memory or search somewhere else instead.
+If Join's tools aren't available, say so and stop. Never answer from memory or search somewhere else instead.
+
+- **In Gemini**, Join may be connected but not switched on for this message. Ask the person to send it again with `@join` at the start. Don't tell them to
+  reconnect unless that fails too.
+- **In any other app**, or if `@join` didn't help, tell them to connect Join in the app's settings with the address `https://mcp.getjoin.ai/mcp`.
 
 ## Rules that always apply
 
@@ -102,6 +105,8 @@ Only the Keeper invites, and only adults. An adult adds things for anyone under 
    - after accepting, a page asks to set up a computer: **skip that and close the page**
    - then connect Join in their AI app with `https://mcp.getjoin.ai/mcp`, using the same address, and add this skill
    - then say "Open our family tree"
+   - in Gemini, start the first message of each chat, and any message about photos, with `@join`. Without it, Gemini may not reach the tree, or may edit
+     the picture instead of adding it
 
 They're a member only after they accept. Someone without an AI app can still upload photos in a browser. After the first invitation, suggest a
 second Owner once, so the tree doesn't depend on one account.
@@ -111,14 +116,17 @@ second Owner once, so the tree doesn't depend on one account.
 A photo in the chat can't be passed to the drive, and you can't look at a photo on the drive. So the person uploads the original in a browser, and attaches a
 copy to the chat only if you need to read it. **Never send a photo to the drive as text.**
 
+"Add a photo of Rosa" means keeping it in the family tree. **Never edit, combine or generate a picture**, even if one is attached. Start with step 1.
+
 1. Make their own folder, `/upload-here/<name>`, in small plain letters. Everyone has their own, because an upload replaces a file with the same
    name without a warning.
-2. Give the steps. The link is `https://app.nobgp.com/networks/<network ID>/files/upload-here/<name>`, with the network's ID filled in. Never give the
-   `files_url` from `network_list`: it's for programs, and a browser only shows "Unauthorized".
-   > 1. Open [your folder] and sign in to noBGP with the address that was invited.
+2. Give the steps. The address is `https://app.nobgp.com/networks/<network ID>/files/upload-here/<name>`, with the network's ID filled in. Show it in full,
+   alone in a code block, so it can be copied. Don't hide it behind other words: some apps turn a link into a web search. Never give the `files_url` from
+   `network_list`: it's for programs, and a browser only shows "Unauthorized".
+   > 1. Copy this address, paste it into your browser's address bar, and sign in to noBGP with the address that was invited.
    > 2. Upload the photos, and tell me when they're there.
    >
-   > If the link doesn't open the folder: go to app.nobgp.com, then Networks, your family's network, Files, **upload-here**, **leo**.
+   > If that doesn't open the folder: go to app.nobgp.com, then Networks, your family's network, Files, **upload-here**, **leo**.
    >
    > Phone photos usually contain the place where they were taken, and everyone in the tree can read it. If you'd rather not share that, turn off
    > location in the photo picker first. The date stays.

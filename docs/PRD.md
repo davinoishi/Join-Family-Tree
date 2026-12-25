@@ -143,9 +143,10 @@ What this means for the design:
 - **One package and one file.** A zip with the skill's folder for Claude and ChatGPT, and `SKILL.md` for Gemini and Muse.
 - **Few writes.** Gemini asks the user to confirm every write, and ChatGPT may ask. Saving one fact should
   take one or two (E7).
-- **The skill removes Gemini's need for `@join`.** Without a skill, Gemini didn't use Join until the prompt included it.
+- **The skill doesn't reliably remove Gemini's need for `@join`.** Without a skill, Gemini didn't use Join until the prompt included it.
   With the test skill installed, "Open our test family tree" was enough. So relatives install the skill first, and
-  `@join` is only for when something goes wrong. The skill's text must name the Join tools and say when to use them.
+  start each chat with `@join`: later on 24 December, Gemini with the real skill said that it couldn't reach Join until the message included it. Also, "I have a photo of Rosa to add" made Gemini
+  edit the attached picture, and `@join` fixed that. The skill's text must name the Join tools and say when to use them.
 - **Country limits may apply.** Google says that Gemini's custom apps are US only, but one worked for a tester in
   Canada. The setup guide should say "look for **+ Custom**" and warn that it may be missing.
 

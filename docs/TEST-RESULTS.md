@@ -255,7 +255,7 @@ The five messages from the [test page](../tests/skill/README.md). The tester rep
 
 ### A photo from upload to filed, Muse, same day
 
-**Not passed yet.** The corrected link works: `IMG_3261.heic` (3,237,389 bytes) arrived in Leo's folder. The tester understood that Muse had filed it. The drive says otherwise,
+**Passed later the same day, see below.** First check: the corrected link works: `IMG_3261.heic` (3,237,389 bytes) arrived in Leo's folder. The tester understood that Muse had filed it. The drive says otherwise,
 checked three times, the last about 9 minutes after the upload: no copy in `filed`, no line in `photos.json`, and the upload still in place.
 Nothing was lost.
 
@@ -263,3 +263,52 @@ Nothing was lost.
   when and where it was taken. It never said that the photo was filed. The question hasn't been answered yet, so filing is still to be tested.
 - **Changed anyway:** the skill now ends with a fresh look at the drive, and must say "not filed yet" while it's waiting. Not tested.
 - iPhone photos can arrive as `.heic`. Nothing in the skill depends on the type, but some computers and browsers can't show it.
+
+### Photos filed from Muse and Gemini, same day
+
+**Passed in both.** After the tester's answers, each app filed its photo. Read back from the drive:
+
+| App | Upload | Filed as | Line in `photos.json` | Leo's folder |
+|---|---|---|---|---|
+| **Muse** | `IMG_3261.heic` | `M-GWBC-yuuma-rosa-cat.heic`, the same 3,237,389 bytes | Yes | Empty |
+| **Gemini** | `IMG_5984.HEIC` | `M-4P9R-rosa-trip.heic`, 1,958,605 bytes. The upload's size wasn't recorded | Yes | Empty |
+
+- The checker finds no problems in 18 people after both. The two apps changed only `photos.json`, `filed` and Leo's folder.
+- Both left `when` and `where` empty. Muse kept "taken when Rosa was in school" in the caption.
+
+**Two problems in Gemini, with the skill installed:**
+
+- **Without `@join`, it edited the picture.** "I have a photo of Rosa to add", with a photo attached in a new chat, gave a picture with Rosa
+  added to it. The same message with `@join` gave the upload steps.
+- **The upload link opened a search**, with the address in the search bar. Pasted into the browser, the same address worked.
+
+**Changed, not tested yet:** the skill's description now mentions adding a photo, the skill says never to edit or make a picture, and it shows the
+address in full to copy. The description may not be enough, because Gemini could choose to edit before it reads the skill. So the
+invitation message and the workflows tell Gemini users to start photo messages with `@join`.
+
+### Gemini can't reach Join without `@join`, same day
+
+After the skill was updated, the tester got an error that Join's server couldn't be reached. Disconnecting and connecting again didn't help. Join's address and
+sign-in page answered normally from another computer. With `@join` in the message, Gemini opened the tree at once: 18 people, and Rosa to review, both right.
+So the connection was fine. The app wasn't named when the error was reported, and the exact error wasn't recorded.
+
+- **This corrects T5's "Passed without `@join`".** It worked then with the small test skill, but it isn't reliable.
+- **Likely, not proven:** without `@join`, Gemini reads the skill without Join's tools, and the skill told it to blame the connection.
+- **Changed, not tested yet:** in Gemini, the skill now asks for the message again with `@join` before it suggests reconnecting.
+
+### The upload address in Gemini, same day
+
+**Passed, with `@join`.** Seen in the tester's screenshot: Gemini shows the address alone in a code block, not as a link, with the steps to copy and paste it, the
+way through the menus, and the warning about location. The address is right, and the tester copied it in full.
+
+- The box cuts off the end of the address on the screen (`/leo` isn't visible), so someone who types it over or copies only what they see would miss it.
+  The way through the menus covers that.
+- Not tested: copying it on a phone, and a photo message without `@join` on this version of the skill.
+
+### Without `@join`, with the newest skill, same day
+
+**Passed.** In a new Gemini chat, "open your family tree" without `@join` gave: "I can't reach your family tree right now because Join's tools aren't switched on for
+this message", and then the same message to send again with `@join` at the start. It didn't mention reconnecting.
+
+- This supports the explanation above: without `@join`, Gemini loads the skill but not Join's tools. So in Gemini, start every chat with `@join`.
+- Still not tested on this version: "I have a photo of Rosa to add" with a photo attached and no `@join`. Gemini may still edit the picture.

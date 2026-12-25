@@ -275,3 +275,12 @@ checked before the test was called a pass. The person's report and the drive dis
 **Correction to "A photo that was filed and wasn't", same day: Muse did nothing wrong.** Davin's screenshot shows its last message: it found the photo, said that it can't view it, and asked
 who, when and where "before I file it". That's the skill's step 4. WRONG THEORY, though only ever listed as a possibility: that Muse claimed a save that didn't happen. The
 final look at the drive stays in the skill, but no failure called for it. Filing itself is still untested.
+
+**Photos filed by Muse and Gemini, same day.** Both checked on the drive: right name, right line, upload cleared, no problems from the checker. Gemini had two surprises.
+"I have a photo of Rosa to add" made it paint Rosa into the attached picture, because "add" is also what people say to an image editor. `@join` fixed it. And the upload link opened a
+search, though the same address worked when pasted. The skill now forbids editing pictures and shows the address to copy. NOT SETTLED: whether a skill's text can stop Gemini
+from choosing its image editor, since it may choose before it reads the skill.
+
+**"Can't reach the MCP" was a missing `@join`, same day.** After the skill update, Gemini said that it couldn't reach Join, and Davin reconnected it for nothing. With `@join` the tree
+opened at once. The skill's own advice, "connect Join in the settings", probably sent him the wrong way. It now asks Gemini users for `@join` first. The earlier claim that an installed skill
+removes the need for `@join` was too strong: it rested on one short test skill.

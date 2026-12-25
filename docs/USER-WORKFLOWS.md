@@ -54,8 +54,9 @@ The address is the same in every app: `https://mcp.getjoin.ai/mcp`. The app then
 page, where the person signs in or creates an account. They should choose **the email address that was
 invited**.
 
-**In Gemini, add the skill before you start.** With it, "Open our family tree" is enough. Without it, Gemini ignored Join
-in our test unless the message included `@join`.
+**In Gemini, add the skill, and start each chat with `@join`**, such as "@join Open our family tree". The skill alone was enough in the
+first tests, but not every time: later, Gemini said that it couldn't reach Join until the message included `@join`. **Messages about photos
+need it too**: without it, Gemini edited the attached picture instead of adding it to the tree.
 
 ---
 
