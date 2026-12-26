@@ -125,10 +125,22 @@ A relative without an AI app can still accept the invitation and upload photos i
 
 ## 4. Keep copies
 
-For the Keeper. **Join isn't a backup.** A copy on your own computer is the only sure way back when someone, or someone's AI, deletes or changes the
-wrong thing.
+For the Keeper. There are two kinds, and you need both.
 
-**When:** after the first setup, before each new relative joins, after a day with many changes, and at least once a month.
+| | Day's copy, on the drive | Your own copy, on your computer |
+|---|---|---|
+| Who makes it | The AI, before the first save of the day. New, and not tried in the apps yet | You |
+| What's in it | People, families and the lists. Not sources, stories or photos | Everything |
+| Helps when | Something was erased or damaged by mistake | The drive is lost, or someone deleted the copies too |
+
+The day's copies are in the folder `copies`, one for each day with changes. They're small, and the AI never deletes them. An AI app without the skill doesn't
+make them.
+
+If a relative asks you to take their details out of the tree, remember that both kinds of copy still have them.
+
+### Your own copy
+
+**When:** after the first setup, and then once a month.
 
 **How:**
 
@@ -157,11 +169,16 @@ python3 scripts/check_tree.py --before "family-tree 2026-11-25" "family-tree 202
 
 It lists people, facts, sources, stories and photos that are gone, and mistakes in the files.
 
-**To put something back:**
+### Put something back
+
+**First ask the AI:** "Rosa's birth date is gone. Put it back from the day's copy." It looks for the last copy that has it, shows what it will add, and asks you.
+It does this only for the Keeper.
+
+**If that doesn't work:**
 
 1. Ask everyone to stop making changes.
 2. Copy the damaged tree too, in its own folder. It may hold newer facts.
-3. Find the last good version of the damaged file. One household is one file in `families`.
+3. Find the last good version of the damaged file, in your own copy or in `copies` on the drive. One household is one file in `families`.
 4. Upload it to the same folder on the drive, under the same name. **It replaces the one there**, along with anything that was added to that file since.
 5. Say "Open our family tree", and look at that person. Then add the newer facts again.
 
@@ -209,7 +226,7 @@ With an invented family, on 23 to 25 December 2026. [All the results](docs/TEST-
 
 These are a few tries each, not a promise.
 
-**Not tested yet:** starting a new tree from ChatGPT, Gemini or Muse, uploading `SKILL.md` or putting back a file through the browser, two people saving at the
+**Not tested yet:** the day's copies in any app, starting a new tree from ChatGPT, Gemini or Muse, uploading `SKILL.md` or putting back a file through the browser, two people saving at the
 same moment, uploads from an Android phone, and the Join apps.
 
 ## For developers

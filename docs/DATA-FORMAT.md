@@ -23,6 +23,7 @@ stories/T-5RGN-tomas-and-the-sea.md     a memory or longer text
 photos.json                        one line per filed photo or document
 filed/M-6H2K-rosa-portrait.png     the photo or document itself
 upload-here/<person>/              new uploads, not filed yet
+copies/2026-12-24/                 the households and the three lists, as they were before that day's first save
 ```
 
 **IDs** are a letter, a dash and four characters picked at random from `23456789ABCDEFGHJKMNPQRSTVWXYZ`. Letters that look

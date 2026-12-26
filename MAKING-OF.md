@@ -409,3 +409,14 @@ only replace what changed. That's still a chore, and a chore doesn't get done ev
 these tests, but not a lost drive. NOT DECIDED: whether the skill should make such copies by itself.
 
 **Asked of noBGP, with Davin's yes, same day:** a way to download a whole folder of a shared drive, in the web app or as a link from a tool. Sent as product feedback, without family or account details.
+
+**The skill now makes its own copies, same day (0.4.0).** Davin said yes. Before the first save of the day, it copies the households and the three lists to `copies/<date>` on the drive. Two choices behind it:
+
+- **Changed from what Claude had proposed: no copy is ever deleted.** The proposal was to remove the oldest ones. That would have an AI app run a recursive delete on the family's drive, to protect it from AI apps that delete too much. The
+  test tree's copy is about 13 KB, so even daily copies hardly count against 10 GB.
+- **Never into a folder that exists.** Otherwise the second app of the day would replace the good copy with the damaged tree.
+
+WRONG THEORY: `atomic` would keep half-finished copies from showing. Join refused: "atomic is not built for a storage tree destination yet". The skill checks for `complete` instead.
+
+**Limits, written in the guide:** no sources, stories or photos in it, and an app without the skill makes none. Muse without the skill, the worst case so far, would find only the copies that others made. Tested with the calls themselves and
+with three broken versions of the skill's text, which were all caught. NOT TESTED: whether any app follows it.

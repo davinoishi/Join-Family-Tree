@@ -271,7 +271,10 @@ shows one branch and offers the next.
 
 ## 9. Keep a copy
 
-**Who:** Ana, monthly. The drive isn't a backup: deleted files may be gone after about 7 days, and nobody
+**The day's copy** is made by the assistant, before the first save of each day: the households and the three lists, in `copies/<date>` on the drive. Nobody has to do anything. If a fact is
+erased by mistake, Ana asks for it back, and the assistant adds what's missing without losing newer facts. It can't help if the whole drive is lost, so Ana also keeps her own.
+
+**Ana's own copy.** **Who:** Ana, monthly. The drive isn't a backup: deleted files may be gone after about 7 days, and nobody
 promises to get them back.
 
 1. The assistant reminds Ana if the last copy is more than a month old.

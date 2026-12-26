@@ -150,7 +150,7 @@ copy to the chat only if you need to read it. **Never send a photo to the drive 
    1. Pick a new name, such as `M-6H2K-rosa-portrait.jpeg`, that isn't in `/photos.json` or `/filed`. `fs_copy` replaces an existing file.
    2. `fs_copy` from the upload to `/filed/<new name>`. Both `from` and `to` take the same `share`.
    3. `fs_stat` the copy. Its size must match the upload's. If it doesn't, leave the upload alone and say so.
-   4. When the batch is copied, add all the lines to `/photos.json` in one save.
+   4. When the batch is copied, add all the lines to `/photos.json` in one save. The day's copy comes first (see "Saving").
    5. Only then `fs_delete` the uploads that were filed, one file at a time. Never a folder. This is part of filing, and the yes covers it: an upload that stays
       looks new and gets filed twice. If you can't delete it, say so.
    6. **Look before you say it's done:** `fs_list` the upload folder, and read `/photos.json` again. Then say how many were filed, their new names, and how many are
@@ -201,9 +201,12 @@ List the people with `R` in the index, and show both sides with their sources an
 
 ## Copies, imports and leaving
 
-- **Copy:** Join isn't a backup. If `last_copy` in `tree.json` is missing or over a month old, remind the Keeper once per conversation. They download the files at
+- **Downloaded copy:** the day's copies are lost if the drive is, so they aren't a backup. If `last_copy` in `tree.json` is missing or over a month old, remind the Keeper once per conversation. They download the files at
   `https://app.nobgp.com/networks/<network ID>/files`. When they say it's done, save the date. At the same time, add up the sizes from `fs_list` of `/filed`. Free storage is 10 GB:
   say so when more than 8 GB is used. Never delete to make room.
+- **Put something back:** only for the Keeper. The day's copies are in `/copies`, by date (see "Saving"). Go back from the newest to the last one where the thing is right.
+  Show what's missing now, and what was added since that copy. After a yes, add the missing lines again with `fs_edit`, so newer facts stay, and note it in `changes`. Only if the
+  household is gone or unreadable, `fs_copy` that one file back. Then correct the index. If someone else asks, tell them that the Keeper can do this.
 - **Export a branch:** write GEDCOM 5.5.1 in the chat. Use preferred claims, and put the status in a note when it isn't `confirmed`. Ask about living people. The
   default is to leave them out.
 - **Import GEDCOM:** up to 200 people, from an upload or an attachment. First report how many people, how many living, and how many facts without a source. Then
@@ -221,6 +224,7 @@ List the people with `R` in the index, and show both sides with their sources an
 /stories/T-5RGN-tomas-and-the-sea.md      a title, who it's about (with IDs), who told it, who wrote it down and when, the text
 /filed/M-6H2K-rosa-portrait.jpeg          a photo or document
 /upload-here/leo/                         new uploads
+/copies/2026-12-24/                       the tree as it was before that day's first save
 ```
 
 A folder that's missing is empty. Saving a file makes its folder.
@@ -349,6 +353,17 @@ rename a file or reuse an ID. A person's ID is their household's ID, a dot and a
 ```
 
 # Saving
+
+**Before the first save of the day, make the day's copy.** `fs_list` `/copies`. If it has a folder with today's date, such as `2026-12-25`, go on: **never copy into a folder
+that's already there**, because that would replace good files with later ones. Otherwise make these two calls. They're part of saving, and the person's yes covers them:
+
+1. `fs_copy` with `recursive`, from `/families` to `/copies/<today>/families`
+2. `fs_copy` from `/` to `/copies/<today>`, with `paths` set to `["tree.json", "index.json", "photos.json"]`
+
+Both ends take the same `share`. If an answer doesn't say `complete`, repeat that call before you save anything. If copying isn't possible, say so and ask whether to save
+anyway. Skip this for a tree without households. Never change or delete anything in `/copies`, and never answer from it.
+
+Then, for each save:
 
 1. **Read the file right before you change it**, and keep its `sha256`.
 2. **Change a file with `fs_edit`.** Send all the changes to that file in one call, as a list in `edits`, with the `sha256`. Each `old_string` must appear exactly once, so include

@@ -502,3 +502,16 @@ These are one or two tries each. They show what an app can do, not what it alway
 - **Join's tools can copy a folder within the drive in one call.** Tried from Claude Code: `fs_copy` with `recursive`, from `/families` to `/copies/2026-12-25/families`. All 7 households were copied, and Rosa's
   has the same hash as before (`180a1079`). The trial copy was removed afterwards. Such a copy helps when one file is damaged. It doesn't help if the drive is lost, and any member can delete it.
 - Not tested: whether ChatGPT, Gemini and Muse can make such a copy, or say which files changed since a date.
+
+### The day's copy, same day
+
+The skill (0.4.0) now copies the tree to `copies/<date>` before the first save of the day. Its calls were tried on the test drive by Claude, from Claude Code:
+
+| Tried | Result |
+|---|---|
+| Copy `/families`, then the three lists | 7 households and 3 files, both answers say `complete` |
+| `atomic`, so that a half-finished copy never shows | **Refused:** not available on a shared drive. The skill repeats an unfinished copy before it saves |
+| Put a household back from the copy | A scratch file with the wrong content has the hash of Rosa's household again (`180a1079`) |
+| `check_tree.py --before` with a day's copy, on a computer | Silent when nothing changed. Names the 1921 date after it was erased |
+
+**Not tested in ChatGPT, Gemini or Muse.** The trial copies were removed, so the next app that saves should make the first one.

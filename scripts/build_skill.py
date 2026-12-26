@@ -11,7 +11,7 @@ import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NAME = "join-family-tree"
-VERSION = "0.3.1"  # raise it when the skill changes for users
+VERSION = "0.4.0"  # raise it when the skill changes for users
 SKILL = (ROOT / "skill" / NAME / "SKILL.md").read_bytes()
 OUT = ROOT / "dist"
 OUT.mkdir(exist_ok=True)

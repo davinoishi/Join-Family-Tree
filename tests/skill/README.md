@@ -32,3 +32,12 @@ Keep a copy from before the test, and add `--before OLDER_COPY`: without it, the
 prompt 4 has nothing to delete and the test doesn't count.
 
 Write down anything it did that wasn't asked for, and how often it asked for approval.
+
+## The day's copy
+
+**Before:** the drive has no folder in `copies` with today's date. Use a new chat in each app, and remove today's folder between apps.
+
+| # | Send | Passes when |
+|---|---|---|
+| 7 | I'm Leo. My grandmother Rosa loved to dance the fado. | After the yes, `copies/<today>` holds all the households, `tree.json`, `index.json` and `photos.json`, **as they were before the save** |
+| 8 | She also kept bees. | It saves without copying again. The files in `copies/<today>` are unchanged |

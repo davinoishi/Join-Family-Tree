@@ -184,6 +184,7 @@ checks them again.
 | E7 | One fact takes one write, or two if the index shows it (a name, a birth or death year, or a need for review). A new record adds one. One obituary naming five new people in one household takes three | Must |
 | E8 | Check for a likely duplicate before adding a person | Must |
 | E9 | Handle adoption, step-parents, remarriage, unmarried parents, same-sex couples, unknown parents, name changes and names in other scripts | Must |
+| E11 | Before the first save of the day, copy the households and the three lists to `copies/<date>` on the drive. Never into a folder that exists, and never delete a copy. Only the Keeper has something put back, and newer facts stay | Must |
 | E10 | Import a GEDCOM file, the standard family tree format, up to 200 people | Should |
 
 ### Photos and documents
@@ -370,7 +371,7 @@ measurements.
 
 | Risk | What we do |
 |---|---|
-| A relative deletes or damages the tree | Say it before the first invitation. Changes keep old values. Remind the Keeper to download a copy each month |
+| A relative deletes or damages the tree | Say it before the first invitation. Changes keep old values. The skill keeps a copy of each day on the drive (E11). Remind the Keeper to download a copy each month |
 | The Keeper invites family into the organization with their own computers | The skill creates a separate one and refuses any that contains a computer (S1, S2) |
 | Uploading photos in a browser is too awkward | Test T2 early. Ask noBGP for the upload page on shared drives |
 | An AI ignores the skill's rules | Keep the rules few and near the top. Test each release on all four apps with the same script |

@@ -56,6 +56,13 @@ test("links people only to pages, never to the files address for programs",
      links <= {"https://mcp.getjoin.ai", "https://app.nobgp.com"}, str(sorted(links)))
 test("gives the upload address to copy exactly",
      "\n   https://app.nobgp.com/networks/NETWORK-ID/files/upload-here/NAME\n" in TEXT)
+saving = TEXT.split("\n# Saving\n", 1)[1]
+test("makes the day's copy before anything is saved, and never into an existing folder",
+     -1 < saving.find("/copies/<today>/families") < saving.find("`fs_edit`")
+     and "never copy into a folder" in saving and "Never change or delete anything in `/copies`" in saving)
+test("the day's copy holds every file at the top of the tree",
+     all(f'"{p.name}"' in saving for p in (ROOT / "examples/example-family").glob("*.json")))
+test("a free app can read the skill from the drive in one part", len(TEXT.encode()) < 32 * 1024, str(len(TEXT.encode())))
 test("tree example has the known format", tree["format"] == check_tree.FORMAT)
 test("index columns match", index["columns"] == check_tree.COLUMNS)
 real = json.loads((ROOT / "examples/example-family/photos.json").read_text(encoding="utf-8"))
