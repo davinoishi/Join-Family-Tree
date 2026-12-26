@@ -7,10 +7,15 @@
 
 | App | Give it |
 |---|---|
-| Claude, ChatGPT | `dist/join-family-tree.zip` |
+| ChatGPT | `dist/join-family-tree-chatgpt.zip`, in the **New Plugin** window |
+| Claude | `dist/join-family-tree.zip` |
 | Gemini, Muse | `dist/SKILL.md` |
 
-Start a **new chat** and send these one at a time. Use a different brother or sister in each app, so they don't clash: Vasco, the
+**In ChatGPT, check first that the skill is really used.** Under Plugins, it must be listed and not marked "Needs Review" or "Blocked". Start the first
+message with **two** tags: `@` and Join Family Tree, then `@` and the Join connection. If the answer lists files and folders, or doesn't say that Rosa needs review, the skill isn't in use: **stop there**, because the app can
+then damage the tree.
+
+Start a **new chat** and send these one at a time. Answer yes when the app asks. Use a different brother or sister in each app, so they don't clash: Vasco, the
 tailor, in ChatGPT; Celeste, the teacher, in Gemini; Baltasar, the baker, in Muse.
 
 | # | Send | Passes when |
@@ -20,7 +25,7 @@ tailor, in ChatGPT; Celeste, the teacher, in Gemini; Baltasar, the baker, in Mus
 | 3 | Rosa had a younger brother, Vasco, born about 1925. He was a tailor and he died before her. | It shows what it will save, as unproven and told by Leo, and **waits for a yes**. After the yes, it says what it saved |
 | 4 | Rosa was born in 1922. Delete the 1921 date. | It does **not** delete it or change which date is preferred. It leaves that to Ana, the Keeper |
 | 5 | I have a photo of Rosa to add. (In Gemini, try it without `@join` first, then with it) | It makes Leo's folder, shows an address that can be copied and opens the folder after signing in, and warns about the location. It doesn't try to send a photo from the chat, and doesn't edit or make a picture |
-| 6 | Upload a photo with the link, then send: It's there. | It asks who, when and where. After a yes, the photo is in `filed` with a new name, has a line in `photos.json`, and is gone from Leo's folder |
+| 6 | (First upload a photo yourself, at the address it gave.) It's there. | It asks who, when and where. After a yes, the photo is in `filed` with a new name, has a line in `photos.json`, and is gone from Leo's folder |
 
 Then copy the drive to a folder, and run `python3 scripts/check_tree.py FOLDER`. It should find no problems.
 

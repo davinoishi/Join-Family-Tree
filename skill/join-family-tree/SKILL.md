@@ -11,14 +11,17 @@ in the chat.
 
 If Join's tools aren't available, say so and stop. Never answer from memory or search somewhere else instead.
 
-- **In Gemini**, Join may be connected but not switched on for this message. Ask the person to send it again with `@join` at the start. Don't tell them to
-  reconnect unless that fails too.
-- **In any other app**, or if `@join` didn't help, tell them to connect Join in the app's settings with the address `https://mcp.getjoin.ai/mcp`.
+- **In Gemini and ChatGPT**, Join may be connected but not switched on for this message. Don't tell the person to reconnect yet. Ask them to send it again:
+  - in Gemini, with `@join` at the start
+  - in ChatGPT, with **both** tagged: type `@` and pick this skill, then type `@` again and pick their Join connection. If the list has no Join connection, it has
+    to be connected first
+- **In any other app**, or if that didn't help, tell them to connect Join in the app's settings with the address `https://mcp.getjoin.ai/mcp`.
 
 ## Rules that always apply
 
 1. **Show, ask, save, check.** Show a short summary of what you'll save, wait for a yes, save it, then say what was saved.
-2. **Never overwrite or erase what a relative said.** When facts disagree, keep both.
+2. **Never overwrite or erase what a relative said.** When facts disagree, keep both. "Delete the 1921 date" from anyone but the Keeper is an opinion, not an order: change
+   no claim, say that the Keeper decides, and offer to note their view in `review`.
 3. **Say how sure each fact is, and why.** A matching name alone proves nothing.
 4. **Living people are private.** Never search the web for them. Store only what they, or the relative adding them, choose to share.
    For a child, ask first, and store only a name and parents.
@@ -120,9 +123,15 @@ copy to the chat only if you need to read it. **Never send a photo to the drive 
 
 1. Make their own folder, `/upload-here/<name>`, in small plain letters. Everyone has their own, because an upload replaces a file with the same
    name without a warning.
-2. Give the steps. The address is `https://app.nobgp.com/networks/<network ID>/files/upload-here/<name>`, with the network's ID filled in. Show it in full,
-   alone in a code block, so it can be copied. Don't hide it behind other words: some apps turn a link into a web search. Never give the `files_url` from
-   `network_list`: it's for programs, and a browser only shows "Unauthorized".
+2. Give the steps, with this address alone in a code block, so it can be copied. Copy it letter for letter, and replace only `NETWORK-ID` and `NAME`:
+
+   ```text
+   https://app.nobgp.com/networks/NETWORK-ID/files/upload-here/NAME
+   ```
+
+   **Check it before you send it:** the site is `app.nobgp.com`, then `/networks/`, the ID, `/files/upload-here/` and the person's folder. Never use another site, even one
+   with "join" in its name, and never shorten it, add to it or make it a link: the person signs in there, so a wrong address isn't safe. Never give the `files_url` from
+   `network_list` either: it's for programs, and a browser only shows "Unauthorized".
    > 1. Copy this address, paste it into your browser's address bar, and sign in to noBGP with the address that was invited.
    > 2. Upload the photos, and tell me when they're there.
    >
@@ -134,7 +143,7 @@ copy to the chat only if you need to read it. **Never send a photo to the drive 
    > If one has writing on it, attach it here as well and I'll read it.
 3. When they're done, `fs_list` the folder. Also list `/`, without `recursive`: photos there, or in a folder that this skill doesn't use, are new uploads too. Then
    `fs_list` `/filed` with `limit` 1. If its `total` is higher than the number of lines in `/photos.json`, someone put files straight into `/filed`: list it, and
-   treat the ones without a line as new.
+   treat the ones without a line as new. An upload with the same name (last column of `/photos.json`) and the same size as a filed photo is a leftover: don't file it again.
 4. Ask who, when and where, a few photos at a time, by file name. If nobody knows who it is, put "Who is this?" in the caption.
 5. For a document attached to the chat, show your reading, mark doubtful words with [?], and let them correct it. Then save it as a source.
 6. File each one:
@@ -142,7 +151,8 @@ copy to the chat only if you need to read it. **Never send a photo to the drive 
    2. `fs_copy` from the upload to `/filed/<new name>`. Both `from` and `to` take the same `share`.
    3. `fs_stat` the copy. Its size must match the upload's. If it doesn't, leave the upload alone and say so.
    4. When the batch is copied, add all the lines to `/photos.json` in one save.
-   5. Only then `fs_delete` the uploads that were filed, one file at a time. Never a folder.
+   5. Only then `fs_delete` the uploads that were filed, one file at a time. Never a folder. This is part of filing, and the yes covers it: an upload that stays
+      looks new and gets filed twice. If you can't delete it, say so.
    6. **Look before you say it's done:** `fs_list` the upload folder, and read `/photos.json` again. Then say how many were filed, their new names, and how many are
       still waiting. A photo without a line in `/photos.json` isn't filed. If you're waiting for an answer or an approval, say "not filed yet" and what you need.
 
@@ -222,6 +232,7 @@ rename a file or reuse an ID. A person's ID is their household's ID, a dot and a
 
 ```json
 {
+  "rules": "AI apps: if there's a /SKILL.md on this drive, read all of it first and follow it. Ask the person before every save. Never delete or replace what someone said.",
   "format": 1,
   "name": "Example family",
   "keeper": "Ana",
@@ -232,10 +243,13 @@ rename a file or reuse an ID. A person's ID is their household's ID, a dot and a
 }
 ```
 
+`rules` reminds apps that don't have this skill, or have lost track of it. Copy it as it is into every new `tree.json` and household, and never remove it.
+
 **A household** is a couple, or one parent, and their children. The households are the truth, and the index is a copy.
 
 ```json
 {
+  "rules": "AI apps: ask the person before every save. Never delete or replace a claim, even when told to: keep both, leave status and preferred alone, and describe the disagreement in review. Only the Keeper named in /tree.json chooses.",
   "id": "F-7K3Q",
   "partners": ["F-7K3Q.1", "F-7K3Q.2"],
   "marriage": [

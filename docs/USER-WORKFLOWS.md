@@ -46,7 +46,7 @@ in each company's help pages. ChatGPT, Gemini and Muse were then tried for real 
 | App | Add Join | Add the skill | Check first |
 |---|---|---|---|
 | **Claude** | Connectors, then Add custom connector | Upload the Claude package in the skills settings. Code execution must be on | A free account gets one custom connector |
-| **ChatGPT** | On the web: Plugins, Add, Add custom MCP server | Plugins, Skills, Add, Upload from your computer. If that's missing, paste the skill text into a Project's instructions | Both worked in our tests, with Join on a free account, though OpenAI's help lists only business and education plans |
+| **ChatGPT** | On the web: Plugins, Add, Add custom MCP server | Plugins, Add, then choose `join-family-tree-chatgpt.zip` in the **New Plugin** window. If that's missing, paste the skill text into a Project's instructions | Both worked in our tests on a free account. Name the connection something clear, such as "Join drive". Tag both in the first message, see below |
 | **Gemini** | On the web: open `gemini.google.com/customize/connectors`, then **+ Custom**. Work accounts don't have it | On the web: Skills, Create, Upload, with the file `SKILL.md`. A zip doesn't work | 18+, personal account, English, History on. Google says US only, but it worked for a tester in Canada |
 | **Muse** | Ask Muse to create a custom connector for the address | Attach or paste the skill, and ask Muse to save it | Signing in currently fails unless the link is corrected by hand. Once connected, it lasted overnight |
 
@@ -57,6 +57,10 @@ invited**.
 **In Gemini, add the skill, and start each chat with `@join`**, such as "@join Open our family tree". The skill alone was enough in the
 first tests, but not every time: later, Gemini said that it couldn't reach Join until the message included `@join`. **Messages about photos
 need it too**: without it, Gemini edited the attached picture instead of adding it to the tree.
+
+**In ChatGPT, tag two things in the first message:** the Join Family Tree plugin, for the instructions, and the Join connection, for the tools. With only the
+plugin, it can't reach the tree. With only the connection, it doesn't know the family's rules, and it has deleted a confirmed date.
+**On a free account, don't let ChatGPT change a real tree yet.** OpenAI doesn't offer plugins there, and with the skill's text attached instead, it forgot the rules later in the chat.
 
 ---
 

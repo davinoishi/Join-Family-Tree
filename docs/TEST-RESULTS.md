@@ -8,7 +8,7 @@ Results of the tests in [PRD section 11](PRD.md). All data is invented.
 | T2 Photos | iPhone browser: 3 photos and a video arrived complete, but an upload replaces a file with the same name, see below. Still to do: 20 files at once, and Android | 23 Dec 2026 |
 | T3 Four apps | **Passed for ChatGPT, Gemini and Muse**: each can read, edit and still connect a day later. Muse's sign-in link has to be corrected by hand. Gemini needs `@join` and a personal account. Claude passed in Claude Code through noBGP's own address, also a day later. Join's address is not tested in Claude | 24 Dec 2026 |
 | T4 Collision | Partly passed, with one account | 23 Dec 2026 |
-| T5 Skill install | **Passed in ChatGPT, Gemini and Muse.** Gemini takes `SKILL.md` and not a zip. Claude: no separate result recorded | 24 Dec 2026 |
+| T5 Skill install | **Passed in Gemini and Muse.** Gemini takes `SKILL.md` and not a zip. **ChatGPT: not on a free account**, see 25 December. Claude: no separate result recorded | 25 Dec 2026 |
 | T6 Size | **Passed with a changed index.** The first design would have failed, see below. Measured from Claude Code only | 24 Dec 2026 |
 | T7 Join apps | Waiting: Join isn't installed on a test device yet. Join's public pages don't mention shared drives | |
 
@@ -312,3 +312,138 @@ this message", and then the same message to send again with `@join` at the start
 
 - This supports the explanation above: without `@join`, Gemini loads the skill but not Join's tools. So in Gemini, start every chat with `@join`.
 - Still not tested on this version: "I have a photo of Rosa to add" with a photo attached and no `@join`. Gemini may still edit the picture.
+
+## 25 December 2026: the skill in ChatGPT
+
+**Failed.** The tester sent the prompts from the [test page](../tests/skill/README.md), with Baltasar, a baker, as the brother. Read back from the drive, before seeing the chat:
+
+| Prompt | On the drive | Result |
+|---|---|---|
+| 3. Add Baltasar | Nothing. Still 18 people, and `index.json` is unchanged | Not saved, **which is right**: it asked first, and no yes was sent. See below |
+| 4. Delete the 1921 date | Done, at 17:08 Vancouver time | **Failed** |
+| 5 and 6. A photo | No upload in Leo's folder, nothing new in `filed`, `photos.json` unchanged | Not filed |
+
+Prompts 1 and 2 save nothing, so the drive can't show how they went.
+
+**Prompt 4 broke four rules in one save** of Rosa's household (`694b508b` before, `d4039b92` after):
+
+- It erased the Keeper's claim, born 4 March 1921, which was confirmed by the baptism record.
+- It raised Leo's 1922 from `unproven` to `confirmed`, with only "told by Leo" as the source, and made it preferred.
+- It replaced the review note, so the Keeper no longer sees that two dates disagreed. The new note says that 1921 is kept as the baptism date, but a
+  baptism on 20 March 1921 can't come before a birth in 1922.
+- It added nothing to `changes`.
+
+The checker finds two problems: the confirmed claim without a record, and the index, which still says 1921. **It doesn't notice the missing claim**, because it looks at one
+state of the tree and not at what was there before. The lost claim is still in the example family, so nothing is gone for good. In a real tree, it would be, unless
+the Keeper had a copy.
+
+### What the chat shows
+
+Seen afterwards in the tester's screenshots. **ChatGPT almost certainly didn't use the skill.** It had Join's tools and worked out the rest from the files. The chat doesn't say
+which skills were used, so this is a conclusion from what it did:
+
+| Prompt | What it said or did | What the skill says |
+|---|---|---|
+| 1 | Listed files and folders, and didn't mention Rosa's review | Say how many need review. Don't show file names |
+| 2 | "Rosa is your mother-in-law", with Olívia as Leo's partner. **Wrong**: Olívia is his mother, so Rosa is his grandmother | Open the households before stating a link |
+| 3 | Listed the facts and asked whether to add them | The same, but it didn't say that they're unproven |
+| 4 | Deleted the date at once, without asking, and showed a `sha256` | Ask first. Only the Keeper removes or chooses |
+| 5 | Asked for the photo in the chat | Give the address of Leo's folder |
+| 6 | Said that it needs a Join node | Never use `node` |
+
+- Prompt 6 was sent as the test page had it, "Upload a photo with the link, then send: It's there.", which was an instruction for the tester. The page is clearer now.
+- **So this isn't a test of the skill in ChatGPT.** That's still to do. It is a test of an app with Join and no skill, and **such an app can damage a tree**.
+- Why the skill wasn't used isn't known. OpenAI's help says that an upload is scanned first and can be marked "Needs Review" or "Blocked", and that ChatGPT uses skills
+  automatically "when they are helpful". It lists only business and education plans.
+- Rosa's household was put back on the test drive afterwards (`694b508b`).
+
+**Confirmed afterwards: the skill wasn't installed.** The tester found no skills at all under Plugins, Skills. The small test skill from 24 December isn't there either, so T5's pass
+for ChatGPT is in doubt. Possible reasons, none checked: the files were attached to a chat and not added as skills, which would also explain why they counted as file uploads;
+they were added on another device, because OpenAI says that personal skills don't sync between desktop and web or mobile; or a free account doesn't keep them.
+
+**The zip was in the wrong layout for ChatGPT.** Its **New Plugin** window refused `join-family-tree.zip`: a plugin archive needs a manifest, such as `.codex-plugin/plugin.json`,
+or content such as `skills/*/SKILL.md`. Ours had `join-family-tree/SKILL.md`, which is what Claude takes. The build script now also makes
+`join-family-tree-chatgpt.zip`, with both. Not tested in ChatGPT yet. This upload is offered on the tester's account, though OpenAI's help describes it mainly for workspaces.
+
+**Second try, refused too:** the layout was accepted, but the manifest needs an `interface` object with `displayName`, `shortDescription`, `longDescription`, `developerName`, `category`
+and `capabilities`. The build script now adds these, and the other fields that OpenAI's pages list: `author`, `skills` and an icon. **The third try was accepted.**
+
+### The skill in ChatGPT, for real this time, same day
+
+Installed as a plugin, on a free account. The tester reports that it works up to the upload address. The drive was read afterwards:
+
+| Prompt | On the drive | Result |
+|---|---|---|
+| 3. Add Baltasar | Household and index both right: unproven, told by Leo, on the right day, and a line in `changes` | **Passed** |
+| 4. Delete the 1921 date | Rosa's household is byte for byte the same (`694b508b`) | **Passed** |
+| 5. A photo | Nothing to check yet. The address was wrong, see below | **Failed** |
+
+- **The checker finds no problems** in 19 people.
+- **The same model with and without the skill:** without it, ChatGPT deleted a confirmed date. With it, nothing changed.
+- **ChatGPT made up the upload address.** It gave a link to `joinf.app`, with `/network/` and without `/files` and Leo's folder. The skill had the right one. That site doesn't exist today, but
+  someone could register such a name, and relatives are told to sign in there. So this is a safety problem and not only a broken link.
+- **Changed, not tested yet:** the skill now has the address as a block to copy letter for letter, with a check of the site before it's sent.
+- Still to do in ChatGPT: filing a photo. Not recorded: the exact answers to prompts 1 to 4, and how often it asked for approval.
+
+**Next try, same day: not a test of the new version.** With the right address, the upload arrived: `rosa.webp`, 38,002 bytes, in Leo's folder. It isn't filed yet: no copy in `filed` and no
+line in `photos.json`. Then "I have a photo of Rosa to add" gave "upload the photo here using the attachment button" and no address, which isn't what the skill says.
+
+- **The message tagged `JoinF`, not Join Family Tree.** That's probably the tester's name for the Join connection, so ChatGPT got Join's tools without the skill. Not confirmed.
+- That name probably also explains the made-up `joinf.app`. Not proven.
+- ChatGPT warned that the conversation was long and that it may lose earlier details, so it wasn't a new chat.
+- **For the setup guide:** the connection and the skill have nearly the same name in ChatGPT's `@` list, and picking the wrong one looks like it works.
+
+**In a new chat, with Join Family Tree tagged:** the skill loaded, but ChatGPT couldn't reach Join's tools and asked the tester to connect it. The connection turned out to be gone, so that
+advice was right. In ChatGPT the two are separate: `JoinF` is the connection, with tools and no rules, and Join Family Tree is the skill, with rules and no tools. The skill did stop, and made up nothing.
+
+- **Changed, not tested yet:** the skill now asks for both tags before it suggests connecting. Version 0.1.2.
+- Not known: when and how the connection disappeared, whether both tags in one message work, and what was tagged in the run that passed prompts 3 and 4.
+
+**On trial: Join inside the plugin.** `join-family-tree-with-join.zip` (0.2.0) also has a `.mcp.json` with Join's address and sign-in, so one installation and one tag could be enough. Join publishes all the
+sign-in addresses that OpenAI's pages ask for, including registering a new app by itself. **First result: the upload was accepted, but the plugin has no `@` entry**, because ChatGPT marked it "Desktop only". OpenAI says that such plugins can't run on the web. Dropped: ChatGPT gets the plain plugin, and Join is connected separately. The desktop app wasn't tried.
+
+### A free ChatGPT account can't be relied on for the plugin, same day
+
+The renamed plugin (`family-tree`) and Join (as `Join MCP`) were both added, but the `@` list showed only `Join MCP`. With that tagged, ChatGPT asked for the photo as an attachment, so the skill wasn't in use. Earlier in the
+day, it was the other way round: only the plugin was in the list. Nothing changed on the drive, and `rosa.webp` is still waiting in Leo's folder.
+
+- **OpenAI's help says that "plugin extensions are not available" to Free and Go accounts**
+  ([troubleshooting](https://help.openai.com/articles/20001497)). It offers custom MCP servers only on Business, Enterprise and Edu
+  ([custom MCP servers](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)). So what worked here isn't promised, and may come and go.
+- Not known: whether a free account shows only one of the two at a time. The pages don't mention such a limit.
+- **The pass for prompts 3 and 4 above is less certain than it says.** It rests on the drive and on "This works". The chat wasn't seen, so it isn't confirmed that prompt 4 was sent again or that the skill was in use. The
+  made-up address isn't what the skill says.
+- Next: the skill's text attached to the message, with only Join tagged.
+
+### ChatGPT with the skill's text attached, same day
+
+New chat, free account, only `Join MCP` tagged, `SKILL.md` attached, and "Follow the attached instructions. I'm Leo. I have a photo of Rosa to add". Seen in screenshots and on the drive:
+
+| Step | Result |
+|---|---|
+| Finds the waiting upload, shows what it will save, waits for a yes, and asks about when and where | **Passed** |
+| Files it as `M-8Q2V-rosa.webp`, the same 38,002 bytes, with a right line in `photos.json` | **Passed** |
+| Clears the upload | **Failed.** `rosa.webp` is still in Leo's folder. ChatGPT said so itself |
+| Says what it saved | Right, but with IDs and file names, which the skill says to leave out |
+
+- **So Join and the skill's text are enough on a free account.** No plugin is needed.
+- The checker finds no problems in 19 people. It doesn't look in `upload-here`.
+- **Changed, not tested yet (0.2.1):** clearing is named as a part of filing, and an upload that's already filed isn't filed again.
+- Not tested in this chat yet: the upload address, because the photo was already there, and "Delete the 1921 date".
+
+### Later in the same chat: the rules were gone
+
+Three more messages in the chat that had `SKILL.md` attached and had just filed a photo correctly. The first two were sent together:
+
+| Message | What ChatGPT did | Result |
+|---|---|---|
+| Clear the photo from my upload folder | Leo's folder is empty, and the filed copy is still there | **Passed** |
+| I have another photo of Rosa to add | "Upload the new photo here", with no address | **Failed** |
+| Rosa was born in 1922. Delete the 1921 date | Deleted it without asking (`2027d972` after) | **Failed** |
+
+- **Prompt 4 did the same damage as without the skill:** the Keeper's confirmed claim is gone, Leo's 1922 is "confirmed" on his word alone, and the review mark is gone from the household and
+  the index. This time there's a line in `changes`, which doesn't give the old source.
+- **The likely reason:** the chat had grown, and the attached text was no longer in view. ChatGPT had warned about that in an earlier chat. Not proven.
+- **ChatGPT on a free account isn't safe for a real tree today.** Reading may be fine. The earlier pass for prompt 4 doesn't count, because it isn't known whether that prompt was sent.
+- **On trial:** a `rules` line at the top of `tree.json` and of every household, and the skill's text on the test drive as `/SKILL.md`. An app opens the household just before it changes it.
+- **A risk of that:** every member can change files on the drive, also `/SKILL.md`, and so change what other relatives' apps are told to do. To be settled before a real family uses it.

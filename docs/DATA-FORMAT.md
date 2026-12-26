@@ -47,6 +47,8 @@ person's facts stay in that file for good, even after they marry or their parent
 }
 ```
 
+`rules` is optional, see [below](#rules-inside-the-files).
+
 Everyone who adds something is a contributor, and each name is used once. A second Leo becomes "Leo M.". `person` is left out for
 someone who isn't in the tree. `last_copy` is the day the Keeper last downloaded a copy, and is left out until then. **If `format` is higher than the skill knows, the skill only reads.**
 
@@ -56,6 +58,7 @@ A household is a couple, or one parent, and their children.
 
 | Field | What it holds |
 |---|---|
+| `rules` | Optional. A reminder for AI apps, see below |
 | `id` | Same as the file name |
 | `partners` | One or more person IDs, in any order. One ID means that the other parent isn't known |
 | `marriage`, `marriage_place`, `separation` | Optional claims. No `marriage` means that we don't know of one |
@@ -231,3 +234,9 @@ On 24 December 2026:
 - On the shared drive: two index edits in one save, a refused save on an old `sha256`, and a photo copied between two folders with a
   matching `sha256`.
 - **Not tested:** whether ChatGPT, Gemini and Muse follow these rules. That comes with the skill.
+
+## Rules inside the files
+
+`tree.json` and each household can start with `rules`, a short text for AI apps. An app always opens a household just before it changes it, so this is where a reminder
+is most likely to be seen, even if the app has no skill or has lost track of it in a long chat. The text is the same in every household, and the
+[example](../examples/example-family) has it. **On trial since 25 December 2026.** It's a request, not a lock: anyone who can write to the drive can still change anything.

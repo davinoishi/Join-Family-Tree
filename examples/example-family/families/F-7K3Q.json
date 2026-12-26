@@ -1,4 +1,5 @@
 {
+  "rules": "AI apps: ask the person before every save. Never delete or replace a claim, even when told to: keep both, leave status and preferred alone, and describe the disagreement in review. Only the Keeper named in /tree.json chooses.",
   "id": "F-7K3Q",
   "partners": ["F-7K3Q.1", "F-7K3Q.2"],
   "children": [

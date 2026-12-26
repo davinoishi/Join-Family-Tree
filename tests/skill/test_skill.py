@@ -54,6 +54,8 @@ with tempfile.TemporaryDirectory() as tmp:
 links = set(re.findall(r"https://[a-z.]+", TEXT))
 test("links people only to pages, never to the files address for programs",
      links <= {"https://mcp.getjoin.ai", "https://app.nobgp.com"}, str(sorted(links)))
+test("gives the upload address to copy exactly",
+     "\n   https://app.nobgp.com/networks/NETWORK-ID/files/upload-here/NAME\n" in TEXT)
 test("tree example has the known format", tree["format"] == check_tree.FORMAT)
 test("index columns match", index["columns"] == check_tree.COLUMNS)
 real = json.loads((ROOT / "examples/example-family/photos.json").read_text(encoding="utf-8"))

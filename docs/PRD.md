@@ -130,7 +130,7 @@ The same instructions ship to all four. How they're installed differs, and so do
 | App | Join connection | Skill | Risk |
 |---|---|---|---|
 | **Claude** | Custom connectors on every plan. Free accounts get one. Join's site says it's also in Claude's connector directory, which we haven't confirmed | Upload on every plan, with code execution turned on | Low |
-| **ChatGPT** | **Worked on a free account** on 23 December 2026, though OpenAI lists custom servers only for Business, Enterprise and Edu. Web only to add | **Upload worked** on 24 December 2026, though OpenAI's help page lists only Business, Enterprise, Healthcare and Edu | Low |
+| **ChatGPT** | **Worked on a free account** on 23 December 2026, though OpenAI lists custom servers only for Business, Enterprise and Edu. Web only to add | **Not on a free account.** A plugin zip was accepted on 25 December 2026, but came and went, and OpenAI doesn't offer plugins on Free and Go. With the text attached to the chat, the rules were followed at first and forgotten later: it erased a confirmed date | **High** |
 | **Gemini** | Custom apps: Google says US only, 18+, personal account, History on, English. Worked for a tester in Canada on a paid personal account, whose registered country isn't known. Added on the web, then usable on mobile | **`SKILL.md` on its own worked. A zip didn't**: Gemini read it but couldn't install it. Tested on a paid personal account | Medium |
 | **Muse** | Meta lets users ask Muse to build a custom connector. Works with Join, but the sign-in link has to be corrected by hand. Developers have reported connections dropping after about an hour. Ours lasted overnight | **Worked** from `SKILL.md`. Not checked yet: whether it's still there in a new chat on another day | **High** |
 
@@ -140,7 +140,8 @@ What this means for the design:
   project or a chat.
 - **Everything essential goes in one file.** Gemini installs only `SKILL.md`, so it never gets a `references` folder.
   Extra reference files can help in the other apps, but no rule or step may exist only there.
-- **One package and one file.** A zip with the skill's folder for Claude and ChatGPT, and `SKILL.md` for Gemini and Muse.
+- **Three packages of the same skill.** A zip with the skill's folder for Claude, a plugin zip for ChatGPT, and `SKILL.md` for Gemini and Muse. Join can't go inside
+  the ChatGPT plugin: ChatGPT then marks it "Desktop only".
 - **Few writes.** Gemini asks the user to confirm every write, and ChatGPT may ask. Saving one fact should
   take one or two (E7).
 - **The skill doesn't reliably remove Gemini's need for `@join`.** Without a skill, Gemini didn't use Join until the prompt included it.

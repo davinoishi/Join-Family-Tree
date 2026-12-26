@@ -284,3 +284,89 @@ from choosing its image editor, since it may choose before it reads the skill.
 **"Can't reach the MCP" was a missing `@join`, same day.** After the skill update, Gemini said that it couldn't reach Join, and Davin reconnected it for nothing. With `@join` the tree
 opened at once. The skill's own advice, "connect Join in the settings", probably sent him the wrong way. It now asks Gemini users for `@join` first. The earlier claim that an installed skill
 removes the need for `@join` was too strong: it rested on one short test skill.
+
+**The new wording works in Gemini, 24 December.** Davin's screenshots show both fixes: the upload address in a box to copy, and, without `@join`, a request to send the message again with
+`@join` instead of advice to reconnect. That also fits the explanation that Gemini loads the skill without Join's tools. Not tried again: a photo message without `@join`.
+The fixes went to the branch `claude/gemini-join-fixes` (`c641d62`), not to `main`.
+
+## Session 4 — 25 December 2026: ChatGPT erased a confirmed fact
+
+Davin ran the prompts in ChatGPT and suspected that some had failed. The drive agreed. Baltasar was never saved, no photo arrived, and "Delete the 1921 date" did just that: Rosa's
+birth on 4 March 1921, confirmed by her baptism record, is gone. Leo's 1922 became confirmed on his word alone, the review note was replaced, and `changes` is empty
+(`F-7K3Q.json`, `694b508b` before, `d4039b92` after).
+
+**What it showed to be wrong:** the same prompt had changed nothing in Muse and Gemini, so the Keeper rule looked settled. It's only text. A member can write to every file, and nothing on the
+drive enforces the rule.
+
+**A gap in the checker:** it reports two problems, a told fact marked as confirmed and an old index line, but not the missing claim. It sees one state of the tree, so it can't know what was
+there before. The loss was found by comparing with the example family, which a real tree doesn't have.
+
+NOT SETTLED: whether ChatGPT used the skill at all, and whether it asked before saving. Davin was asked for the chat. Until then the skill stays as it is, because the fix differs: how the
+skill is installed or started, or stricter rules. Rosa's household hasn't been restored on the test drive yet.
+
+**The chat, same day: ChatGPT didn't use the skill.** Davin's screenshots show it listing files and folders, calling Rosa Leo's mother-in-law (she's his grandmother), asking for the photo in the
+chat and asking for a node. The skill rules out all of that, so the conclusion is strong, though ChatGPT doesn't say which skills it used. Deleting the date took one message and no question.
+
+**Two corrections to the entry above.** Baltasar wasn't a failure: ChatGPT asked, and nobody said yes. And the missing photo was partly the test page's fault: its line "Upload a photo with the link,
+then send: It's there." was meant for the tester, and was sent as a message. The page now says so, and tells the tester to stop if the skill isn't in use.
+
+**The bigger finding:** the rules live only in the skill, so any app with Join and no skill can erase a confirmed fact. An idea, not decided: put the main rules in the tree itself, in
+`tree.json`, which ChatGPT did read before it changed anything. NOT SETTLED: why the skill wasn't used. Rosa's household is back on the test drive (`694b508b`).
+
+**Confirmed, same day: no skill was installed in ChatGPT.** Davin's skills list is empty, and the test skill that "passed" on 24 December isn't in it either. That pass rested on a report and one answer, and
+nobody looked at the list. It's in doubt now. NOT SETTLED: whether the files were only attached to a chat, sit on another device, or aren't kept on a free account.
+
+**One zip for Claude and ChatGPT was wrong, same day.** ChatGPT's New Plugin window refused ours: it wants a plugin, with `skills/<name>/SKILL.md` or a manifest, and ours had the skill's folder at the top.
+So "the upload worked" on 24 December can't have meant this window. `build_skill.py` now makes `join-family-tree-chatgpt.zip` as well, with both. Whether ChatGPT takes it isn't known yet. Decided:
+leave Join's connection out of the plugin for now, because it's already added there and would need its own sign-in setup.
+
+**The second zip was refused as well, same day.** The first message had asked for a manifest *or* a skills folder, so Claude wrote the smallest manifest. Once there is a manifest, ChatGPT also wants its `interface`
+part. Six fields were named in the error, and OpenAI's pages list more, so all of them went in at once, with a simple icon.
+
+**The skill works in ChatGPT, same day, on a free account.** The third zip was accepted. Baltasar was saved correctly, and "Delete the 1921 date" changed nothing (`694b508b` before and after), where the
+same app without the skill had erased it hours before. That's the best evidence so far that the skill's rules matter. The checker finds no problems in 19 people.
+
+**But ChatGPT invented the upload address.** It sent Davin to `joinf.app`, although the skill has `app.nobgp.com`. The skill gave it as a pattern inside a sentence, and Gemini and Muse filled that in correctly. The domain has no address today,
+but relatives sign in at that link, so a made-up site could one day be somebody's trap. The skill now has a block to copy letter for letter and a check before sending. Not tested yet.
+
+**The wrong thing was tagged, same day.** Davin's screenshot shows `@JoinF`, probably the Join connection and not the Join Family Tree plugin, in a long chat. ChatGPT asked for the photo as an attachment, as it had
+without the skill. The likely source of `joinf.app` is that name too: not a random invention, but a site guessed from the connection's name. Neither is proven. The upload did arrive at the right address, but isn't filed.
+Two names this close are a trap for relatives. NOT DECIDED: a more distinct name for the plugin.
+
+**Half each, same day.** With `@Join Family Tree` in a new chat, ChatGPT had the rules and no tools. With `@JoinF` it had the tools and no rules. So the guess about `JoinF` was right. The skill told Davin to connect
+Join, which was already connected: the same bad advice that was fixed for Gemini a day earlier, and only for Gemini. It now asks for both tags. This also puts a question over the earlier decision to leave Join's
+connection out of the plugin: with it inside, one tag might be enough. Try both tags first.
+
+**Correction to "Half each", same day: Join wasn't connected any more.** WRONG: "which was already connected". Claude assumed it from an earlier screenshot and told Davin to ignore the skill's advice, which was right this time.
+Davin found only Join Family Tree in the list. When the connection went isn't known. The skill now covers both cases: tag both, and connect Join if it isn't in the list.
+
+**Decided to try:** Join's connection inside the plugin, as a second zip, because it had to be connected again anyway. The sign-in addresses come from noBGP's own published metadata. The plain plugin stays as the fallback. Not tested.
+
+**Accepted, but nowhere to be found, same day.** ChatGPT took `join-family-tree-with-join.zip` (0.2.0), and Davin then found no `@` entry for it. The version without a connection did have one. NOT SETTLED: why. First suspect,
+from OpenAI's help page: a plugin can be marked "Desktop only" because of how its tools are configured, and then can't run on the web. The page names local tools as the reason, and ours is remote, so this is a guess. Davin
+was asked to look for that label, or for a button to connect. Fallback: the plain plugin, Join added separately, and two tags.
+
+**Settled, same day: "Desktop only".** Davin opened the plugin and it has that label, so the guess was right, although our connection is remote and not local. **Decided:** drop the all-in-one zip, because relatives should be able
+to use a browser. ChatGPT gets the plain plugin with Join connected separately, and both are tagged. Not tested: the two tags together, and the all-in-one zip in the desktop app.
+
+**Same name, refused, same day.** ChatGPT wouldn't take the plain plugin: "A plugin named `join-family-tree` already exists." The Desktop only one was still in the account. Claude had said to remove it first, but not where or how, and
+doesn't know the menu. Davin has two ways on: delete the old one, or upload a one-off copy with the plugin name `family-tree`, shown as Family Tree (same skill, not in this repository). NOT SETTLED: which one works, whether
+ChatGPT replaces a plugin when a newer version is uploaded, and whether "Family Tree" should be the name for everyone. For the setup guide: updating the skill in ChatGPT may mean deleting it first.
+
+**The plugin route doesn't hold on a free account, same day.** The renamed zip was accepted and Join was connected, but only `Join MCP` was in the `@` list. OpenAI's help says that plugins aren't available to Free and Go accounts.
+WRONG: reading three accepted uploads as proof that a free account works. PRD's table still says that the upload worked there, and it needs changing once the next test is in.
+
+**A doubt about the best result of the day.** "The skill works in ChatGPT" rested on the drive and on Davin's "This works". Nobody saw that chat. If prompt 4 wasn't sent again, "Rosa unchanged" proves nothing. Davin was asked.
+
+**Idea, not decided:** keep the skill's text on the family's drive, with a line in `tree.json` that says to read it first. Then Join alone would be enough in any app, and everyone would have the same version. The risk: an app may
+rightly ignore instructions that it finds in a file. First, a cheaper test: attach `SKILL.md` to the message.
+
+**The skill as an attachment works, same day.** With only Join tagged and `SKILL.md` attached, ChatGPT asked first, waited for the yes and filed the photo correctly: `M-8Q2V-rosa.webp`, 38,002 bytes. It left the upload in Leo's folder and said so.
+The likely cost is a photo that's filed twice, so the skill now says that clearing belongs to filing, and that a leftover isn't new. This is the first ChatGPT result with the chat seen from start to end, and it makes the idea of keeping
+the skill's text on the drive look better: the text is what matters, not the plugin. The upload address and "Delete the 1921 date" are still to be tested this way.
+
+**The rules wore off, same day.** In the chat where ChatGPT had just asked first and filed a photo well, "Delete the 1921 date" erased it, without a question (`2027d972`). The upload address was gone too. So it isn't enough that an app has read
+the rules once: in a long chat, on a free account, they drop out of view. WRONG: "the text is what matters, not the plugin". It also matters when the text was last seen.
+
+**Decided with Davin:** the skill's text goes on the test drive. **Added by Claude:** a short `rules` line at the top of every household, because that file is opened just before each change. The checker, the skill and the example know it. The
+drive's copy brings a new risk, since every member can edit what the other apps are told to do. It's written down, not solved. NOT SETTLED: whether ChatGPT heeds the line at all.
