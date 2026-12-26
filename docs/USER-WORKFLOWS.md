@@ -63,6 +63,8 @@ plugin, it can't reach the tree. With only the connection, it doesn't know the f
 **On a free account, use only the Join connection.** OpenAI doesn't offer plugins there. With the rules stored in the tree, ChatGPT followed them in our tests, also later in a chat. That's a few tests and not a
 promise, so the Keeper should keep a recent copy.
 
+**In Gemini, the skill is recommended.** With only the rules stored in the tree, it also refused to delete a confirmed date, but that was tried once.
+
 **In Muse, always install the skill.** Without it, Muse erased a confirmed date, although the rule was in the same file.
 
 ---

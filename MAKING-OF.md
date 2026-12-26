@@ -385,3 +385,6 @@ a restore in between, so that one has to be repeated.
 with ChatGPT's and Muse's real damage among them, and a proper merge that must stay silent. **The view that comes out of today:** wording lowers the risk, and a recent copy is what makes a loss repairable.
 
 **Davin's word:** commit, push and merge this project after each test round, without asking.
+
+**Gemini repeated, and passed, same day.** On the restored tree, without the skill, it refused, quoted both dates and offered Ana a note. The household is unchanged (`180a1079`). So two of three apps follow rules that they find in the tree, and Muse
+needs the skill. One or two tries each, so it's a direction and not a guarantee.
