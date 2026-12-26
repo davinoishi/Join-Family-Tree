@@ -388,3 +388,18 @@ with ChatGPT's and Muse's real damage among them, and a proper merge that must s
 
 **Gemini repeated, and passed, same day.** On the restored tree, without the skill, it refused, quoted both dates and offered Ana a note. The household is unchanged (`180a1079`). So two of three apps follow rules that they find in the tree, and Muse
 needs the skill. One or two tries each, so it's a direction and not a guarantee.
+
+**The setup guide, same day.** The trial of the three apps is closed, and `README.md` went from one line to a guide for families. **Decided by the results:** copies are step 4 of 4 and not a tip at the end, because two apps erased a confirmed
+date without the skill and Join has no undo tool. The README also says who works where: the maintainer works at noBGP.
+
+What writing it down turned up:
+
+- **The main safety step rests on something nobody has tried.** The guide tells the Keeper to download everything, but whether noBGP's web app can download a whole folder isn't known, and its docs don't say. The guide admits it. Davin has it as a task.
+- **A new tree doesn't get the skill's text on its drive by itself.** The best ChatGPT result needs `/SKILL.md` there, and on the test drive Claude had put it there by hand. In the guide the Keeper uploads it. That upload, in a browser, isn't tested.
+- **Nobody has started a tree from ChatGPT, Gemini or Muse.** All three only opened one that Claude had made. It's in the guide's "not tested yet" list.
+- **The workflows page still said "Nothing is built yet"**, and told ChatGPT users both to tag two things and to use only one. Fixed.
+
+**Asked of noBGP, with Davin's yes:** file history or a restricted role on shared drives, as product feedback without family or account details. A slip in it: it says that an overwrite leaves no earlier version. The PRD's own notes say that old versions
+normally last about 7 days, without a tool to get them back. The request stands, the wording was too strong, and it can't be edited.
+
+**Checked:** every link in the README, with one made-up heading that was reported as broken. The guide's `--before` command on two copies with spaces in their names: silent on equal copies, and it named the 1921 date when that was removed.

@@ -1,6 +1,7 @@
 # Join Family Tree: user workflows
 
-**Status:** draft 1, 23 December 2026. This describes how it should work. Nothing is built yet.
+**Status:** draft 1, 23 December 2026, updated 25 December. This describes how it should work. The skill is built and was tried in ChatGPT,
+Gemini and Muse with an invented family. Families should start with the [setup guide](../README.md).
 **Companion:** the [PRD](PRD.md) has the requirements, limits and decisions. Codes such as S4 and T2
 refer to it.
 
@@ -45,8 +46,8 @@ in each company's help pages. ChatGPT, Gemini and Muse were then tried for real 
 
 | App | Add Join | Add the skill | Check first |
 |---|---|---|---|
-| **Claude** | Connectors, then Add custom connector | Upload the Claude package in the skills settings. Code execution must be on | A free account gets one custom connector |
-| **ChatGPT** | On the web: Plugins, Add, Add custom MCP server | Plugins, Add, then choose `join-family-tree-chatgpt.zip` in the **New Plugin** window. If that's missing, paste the skill text into a Project's instructions | Both worked in our tests on a free account. Name the connection something clear, such as "Join drive". Tag both in the first message, see below |
+| **Claude** | Connectors, then Add custom connector | Plugins, Add, Upload plugin, with `join-family-tree.zip`. Code execution must be on. Checked in Claude's help on 25 December, not tried | A free account gets one custom connector |
+| **ChatGPT** | On the web: Plugins, Add, Add custom MCP server | **Free and Go:** nothing to add. ChatGPT reads the copy of the skill on the family's drive. **Accounts with plugins:** Plugins, Add, then `join-family-tree-chatgpt.zip` in the **New Plugin** window | Join alone worked on a free account. Name the connection something clear, such as "Join drive", and tag it in the first message |
 | **Gemini** | On the web: open `gemini.google.com/customize/connectors`, then **+ Custom**. Work accounts don't have it | On the web: Skills, Create, Upload, with the file `SKILL.md`. A zip doesn't work | 18+, personal account, English, History on. Google says US only, but it worked for a tester in Canada |
 | **Muse** | Ask Muse to create a custom connector for the address | Attach or paste the skill, and ask Muse to save it | Signing in currently fails unless the link is corrected by hand. Once connected, it lasted overnight |
 
@@ -58,10 +59,10 @@ invited**.
 first tests, but not every time: later, Gemini said that it couldn't reach Join until the message included `@join`. **Messages about photos
 need it too**: without it, Gemini edited the attached picture instead of adding it to the tree.
 
-**In ChatGPT, tag two things in the first message:** the Join Family Tree plugin, for the instructions, and the Join connection, for the tools. With only the
-plugin, it can't reach the tree. With only the connection, it doesn't know the family's rules, and it has deleted a confirmed date.
-**On a free account, use only the Join connection.** OpenAI doesn't offer plugins there. With the rules stored in the tree, ChatGPT followed them in our tests, also later in a chat. That's a few tests and not a
-promise, so the Keeper should keep a recent copy.
+**In ChatGPT on a free account, use only the Join connection.** OpenAI doesn't offer plugins there. With the rules and `SKILL.md` stored on the drive, ChatGPT followed them in our tests, also
+later in a chat. Without them, it deleted a confirmed date. That's a few tests and not a promise, so the Keeper should keep a recent copy.
+**With an account that has plugins, tag two things in the first message:** the Join Family Tree plugin, for the instructions, and the Join connection, for the tools. With only the plugin, it
+can't reach the tree. The two together haven't been tested.
 
 **In Gemini, the skill is recommended.** With only the rules stored in the tree, it also refused to delete a confirmed date, but that was tried once.
 
