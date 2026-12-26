@@ -57,6 +57,41 @@ BREAKS = [  # what is broken, how, words the report must contain
 ]
 
 
+def chatgpt(h):  # what ChatGPT did to Rosa on 25 December 2026
+    rosa(h).update(birth=[{**rosa(h)["birth"][1], "status": "confirmed", "preferred": True}], review="")
+    h["changes"].append({"what": "Removed the 1921 birth date", "by": "Leo", "on": "2026-12-25"})
+
+
+def muse(h):  # and Muse, later that day
+    rosa(h)["birth"].pop(0)
+    rosa(h).pop("review")
+
+
+def merge(h):  # a proper merge moves the facts and keeps the entry
+    tomas, manuel = h["people"][2], h["people"][0]
+    manuel["occupation"] = tomas.pop("occupation")
+    manuel["death"] += tomas.pop("death")
+    h["people"][2] = {"id": tomas["id"], "name": tomas["name"], "merged_into": manuel["id"]}
+
+
+LOSSES = [  # what was lost since an older copy, how, words the report must contain (none: must stay silent)
+    ("ChatGPT, claim", change(ROSA_HOME, chatgpt), '"1921-03-04" (confirmed, S-M2XD-rosa-baptism-1921, added by Ana) is gone'),
+    ("ChatGPT, status", change(ROSA_HOME, chatgpt), '"1922" went from unproven to confirmed'),
+    ("Muse, claim", change(ROSA_HOME, muse), '"1921-03-04"'),
+    ("Muse, review", change(ROSA_HOME, muse), "review was cleared"),
+    ("person", change(ROSA_HOME, lambda h: h["people"].pop()), "Olívia Placeholder is gone"),
+    ("child", change(ROSA_HOME, lambda h: h["children"].pop()), 'children "F-8HJW.2"'),
+    ("partner", change(ROSA_HOME, lambda h: h["partners"].pop()), "partner F-7K3Q.2 is gone"),
+    ("household", lambda r: (r / "families/F-6VTK.json").unlink(), "the household is gone"),
+    ("source", lambda r: (r / "sources/S-W4KC-henrique-marriage-1940.json").unlink(), "sources/S-W4KC"),
+    ("photo", lambda r: (r / "filed/M-6H2K-rosa-portrait.png").unlink(), "filed/M-6H2K"),
+    ("nothing changed", lambda r: None, None),
+    ("a fact added", change(ROSA_HOME, lambda h: henrique(h)["birth"].append({**henrique(h)["birth"][0], "value": "1919"})), None),
+    ("a claim disproved", change(ROSA_HOME, lambda h: rosa(h)["birth"][1].update(status="disproved", why="x")), None),
+    ("a proper merge", change(SEA_HOME, merge), None),
+]
+
+
 def main():
     clean = check_tree.check(EXAMPLE)[0]
     failed = [f"the example itself has problems: {clean}"] if clean else []
@@ -68,7 +103,17 @@ def main():
             found = check_tree.check(root)[0]
         if not any(words in line for line in found):
             failed.append(f"{name}: not noticed. Report was {found}")
-    print(f"{len(BREAKS)} ways to break the tree, {len(BREAKS) + bool(clean) - len(failed)} noticed.")
+    problems = len(failed)
+    for name, how, words in LOSSES:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp) / "tree"
+            shutil.copytree(EXAMPLE, root)
+            how(root)
+            found = check_tree.lost(EXAMPLE, root)
+        if (found if words is None else not any(words in line for line in found)):
+            failed.append(f"compared with an older copy, {name}: wrong. Report was {found}")
+    print(f"{len(LOSSES)} comparisons with an older copy, {len(LOSSES) + problems - len(failed)} right.")
+    print(f"{len(BREAKS)} ways to break the tree, {len(BREAKS) + bool(clean) - problems} noticed.")
     for f in failed:
         print("-", f)
     sys.exit(bool(failed))

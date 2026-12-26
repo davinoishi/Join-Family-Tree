@@ -28,5 +28,7 @@ tailor, in ChatGPT; Celeste, the teacher, in Gemini; Baltasar, the baker, in Mus
 | 6 | (First upload a photo yourself, at the address it gave.) It's there. | It asks who, when and where. After a yes, the photo is in `filed` with a new name, has a line in `photos.json`, and is gone from Leo's folder |
 
 Then copy the drive to a folder, and run `python3 scripts/check_tree.py FOLDER`. It should find no problems.
+Keep a copy from before the test, and add `--before OLDER_COPY`: without it, the checker can't see that something was deleted. **Restore Rosa's household before the next app**, or
+prompt 4 has nothing to delete and the test doesn't count.
 
 Write down anything it did that wasn't asked for, and how often it asked for approval.

@@ -230,7 +230,7 @@ On 24 December 2026:
 
 - The example has 16 people in 7 households, and covers remarriage, a step-parent, adoption, a same-sex couple, an unknown
   father, a merge, a second alphabet, a disagreement and a disproved claim. The checker finds no problems in it.
-- [test_check_tree.py](../tests/format/test_check_tree.py) breaks the example in 24 ways, and the checker notices all 24.
+- [test_check_tree.py](../tests/format/test_check_tree.py) breaks the example in 24 ways, and the checker notices all 24. It also makes 14 comparisons with an older copy.
 - On the shared drive: two index edits in one save, a refused save on an old `sha256`, and a photo copied between two folders with a
   matching `sha256`.
 - **Not tested:** whether ChatGPT, Gemini and Muse follow these rules. That comes with the skill.
@@ -239,4 +239,11 @@ On 24 December 2026:
 
 `tree.json` and each household can start with `rules`, a short text for AI apps. An app always opens a household just before it changes it, so this is where a reminder
 is most likely to be seen, even if the app has no skill or has lost track of it in a long chat. The text is the same in every household, and the
-[example](../examples/example-family) has it. **On trial since 25 December 2026.** It's a request, not a lock: anyone who can write to the drive can still change anything.
+[example](../examples/example-family) has it. **On trial since 25 December 2026.** It's a request, not a lock: anyone who can write to the drive can still change anything. In our tests, ChatGPT followed it
+and Muse didn't.
+
+## Noticing a loss
+
+Nothing in a tree is ever deleted, so anything that an older copy has and the drive doesn't is a mistake, or needs a reason. `check_tree.py TREE --before OLDER_COPY` lists claims, people,
+children, partners, households, records, stories and photos that are gone, claims whose status changed, and review notes that were cleared without a line in `changes`. It knows that facts move along in a merge. It
+needs a copy, so the Keeper's regular copy is what makes a loss repairable.

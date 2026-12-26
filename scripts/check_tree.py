@@ -3,6 +3,7 @@
 
     python3 check_tree.py TREE_FOLDER                 report problems
     python3 check_tree.py TREE_FOLDER --write-index   rebuild index.json from the households
+    python3 check_tree.py TREE_FOLDER --before OLDER  also report what was lost since an older copy
 
 Needs only Python 3. It never changes anything except index.json, and only when asked.
 """
@@ -219,8 +220,68 @@ def check(root):
     return bad, homes, new, sources
 
 
+def lost(before, now):
+    """What an older copy has and this one doesn't. Nothing in a tree is ever deleted, so each line is a mistake or needs a reason."""
+    gone = []
+
+    def read(root):
+        homes = {}
+        for path in sorted((root / "families").glob("*.json")):
+            try:
+                homes[path.stem] = json.loads(path.read_text(encoding="utf-8"))
+            except ValueError:
+                pass  # check() reports it
+        return homes, {p["id"]: p for h in homes.values() for p in h.get("people", [])}
+
+    def compare(where, old, new):
+        for c in old:
+            key = (c.get("value", c.get("id")), c.get("source"))
+            same = [n for n in new if (n.get("value", n.get("id")), n.get("source")) == key]
+            if not same:
+                gone.append(f'{where} "{key[0]}" ({c.get("status")}, {key[1]}, added by {c.get("by")}) is gone')
+            elif all(n.get("status") != c.get("status") for n in same) and same[0].get("status") != "disproved":
+                gone.append(f'{where} "{key[0]}" went from {c.get("status")} to {same[0].get("status")}')
+
+    old_homes, old_people = read(before)
+    homes, people = read(now)
+    for hid, h in old_homes.items():
+        if hid not in homes:
+            gone.append(f"{hid}: the household is gone")
+            continue
+        for field in ["children"] + HOME_ONE:
+            compare(f"{hid} {field}", h.get(field, []), homes[hid].get(field, []))
+        for pid in set(h.get("partners", [])) - set(homes[hid].get("partners", [])):
+            if not {"merged_into", "removed"} & set(people.get(pid, {})):
+                gone.append(f"{hid}: partner {pid} is gone")
+    for pid, p in old_people.items():
+        new, seen = people.get(pid), set()
+        while new and new.get("merged_into") and new["id"] not in seen:  # facts move along in a merge
+            seen.add(new["id"])
+            new = people.get(new["merged_into"])
+        if not new:
+            gone.append(f"{pid}: {p.get('name')} is gone")
+        elif "removed" not in new:
+            for field in ONE + MANY:
+                compare(f"{pid} {field}", p.get(field, []), new.get(field, []))
+            if p.get("review") and not new.get("review") and homes[new["id"].split(".")[0]].get("changes", []) == old_homes[pid.split(".")[0]].get("changes", []):
+                gone.append(f"{pid} review was cleared without a line in changes")
+    for folder in ("sources", "stories", "filed"):
+        for path in sorted((before / folder).glob("*")):
+            if not (now / folder / path.name).is_file():
+                gone.append(f"{folder}/{path.name} is gone")
+    return gone
+
+
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    args = sys.argv[1:]
+    before = None
+    if "--before" in args:
+        at = args.index("--before")
+        if at + 1 >= len(args) or not (pathlib.Path(args[at + 1]) / "families").is_dir():
+            sys.exit("--before needs the folder of an older copy")
+        before = pathlib.Path(args[at + 1])
+        del args[at:at + 2]
+    args = [a for a in args if not a.startswith("--")]
     if len(args) != 1:
         sys.exit(__doc__)
     root = pathlib.Path(args[0])
@@ -228,6 +289,8 @@ def main():
     if "--write-index" in sys.argv:
         (root / "index.json").write_text(index_text(list(rows.values())), encoding="utf-8")
         bad, homes, rows, sources = check(root)
+    if before:
+        bad += [f"since the older copy: {g}" for g in lost(before, root)]
     print(f"Checked {len(rows)} people, {len(homes)} households, {len(sources)} sources.")
     for b in bad:
         print("-", b)

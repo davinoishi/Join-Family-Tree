@@ -123,7 +123,7 @@ copy to the chat only if you need to read it. **Never send a photo to the drive 
 
 1. Make their own folder, `/upload-here/<name>`, in small plain letters. Everyone has their own, because an upload replaces a file with the same
    name without a warning.
-2. Give the steps, with this address alone in a code block, so it can be copied. Copy it letter for letter, and replace only `NETWORK-ID` and `NAME`:
+2. Give all the steps below, **always with the warning about location**, and with this address alone in a code block, so it can be copied. Copy it letter for letter, and replace only `NETWORK-ID` and `NAME`:
 
    ```text
    https://app.nobgp.com/networks/NETWORK-ID/files/upload-here/NAME

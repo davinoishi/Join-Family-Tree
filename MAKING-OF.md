@@ -370,3 +370,18 @@ the rules once: in a long chat, on a free account, they drop out of view. WRONG:
 
 **Decided with Davin:** the skill's text goes on the test drive. **Added by Claude:** a short `rules` line at the top of every household, because that file is opened just before each change. The checker, the skill and the example know it. The
 drive's copy brings a new risk, since every member can edit what the other apps are told to do. It's written down, not solved. NOT SETTLED: whether ChatGPT heeds the line at all.
+
+**The rules on the drive hold, same day, in new chats.** With only Join tagged and nothing attached, ChatGPT refused to delete Rosa's 1921 date, named the family's rules and left it to Ana. No file changed. The same message had erased the date
+twice that day. In another new chat it opened the tree correctly and gave the right upload address. So the skill's text can travel with the tree, and a free ChatGPT account needs nothing but Join.
+
+**What this doesn't show:** the failure came late in a chat, and these were new ones. Until the same request passes after a photo has been filed, the warning against free ChatGPT stays in the guide. Also weaker now: the theory that the rules "drop out of
+view" in long chats was partly based on ChatGPT's own notice, which turns out to appear in a new chat too.
+
+**Muse ignores the rule, same day.** ChatGPT refused again late in a chat, by Davin's report. Muse refused with the skill, and without it erased the date and the review note, although the rule was the first line of the file it was
+editing. WRONG: the hope that Join alone would be enough in every app. Gemini said the right things, but it ran after Muse, on a tree where the date was already gone. Claude had asked for both tests in a row without
+a restore in between, so that one has to be repeated.
+
+**The checker saw nothing.** "No problems" on Muse's result, the gap noted earlier that day. `check_tree.py --before OLDER` now compares with an older copy and names both losses (`751cfc43` against the restored state). 14 comparisons are tested,
+with ChatGPT's and Muse's real damage among them, and a proper merge that must stay silent. **The view that comes out of today:** wording lowers the risk, and a recent copy is what makes a loss repairable.
+
+**Davin's word:** commit, push and merge this project after each test round, without asking.

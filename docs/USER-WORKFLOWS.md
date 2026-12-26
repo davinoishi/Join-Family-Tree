@@ -60,7 +60,10 @@ need it too**: without it, Gemini edited the attached picture instead of adding 
 
 **In ChatGPT, tag two things in the first message:** the Join Family Tree plugin, for the instructions, and the Join connection, for the tools. With only the
 plugin, it can't reach the tree. With only the connection, it doesn't know the family's rules, and it has deleted a confirmed date.
-**On a free account, don't let ChatGPT change a real tree yet.** OpenAI doesn't offer plugins there, and with the skill's text attached instead, it forgot the rules later in the chat.
+**On a free account, use only the Join connection.** OpenAI doesn't offer plugins there. With the rules stored in the tree, ChatGPT followed them in our tests, also later in a chat. That's a few tests and not a
+promise, so the Keeper should keep a recent copy.
+
+**In Muse, always install the skill.** Without it, Muse erased a confirmed date, although the rule was in the same file.
 
 ---
 
