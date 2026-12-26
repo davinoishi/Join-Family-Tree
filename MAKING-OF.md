@@ -403,3 +403,7 @@ What writing it down turned up:
 normally last about 7 days, without a tool to get them back. The request stands, the wording was too strong, and it can't be edited.
 
 **Checked:** every link in the README, with one made-up heading that was reported as broken. The guide's `--before` command on two copies with spaces in their names: silent on equal copies, and it named the 1921 date when that was removed.
+
+**The copy step is harder than the guide made it sound, same day.** Davin checked: the web app downloads single files only, no folders. The guide had been published minutes earlier with that as an open question. It now says so, and later copies
+only replace what changed. That's still a chore, and a chore doesn't get done every month. **Tried as a way out:** Join's `fs_copy` made a dated copy of all 7 households on the drive itself, in one call. It would have repaired every loss seen in
+these tests, but not a lost drive. NOT DECIDED: whether the skill should make such copies by itself.

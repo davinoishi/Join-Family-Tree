@@ -132,15 +132,17 @@ wrong thing.
 
 **How:**
 
-1. On your computer, make a new folder with today's date, such as `family-tree 2026-12-25`.
+The noBGP web app can't download a whole folder, only one file at a time. So the first copy takes a while, and later ones only need what changed.
+
+1. On your computer, make a folder with today's date, such as `family-tree 2026-12-25`. After the first time, duplicate your last copy and give the duplicate today's date.
 2. Go to [app.nobgp.com](https://app.nobgp.com), then **Networks**, **family-tree**, **Files**.
-3. Download everything into the new folder, and keep the same folders inside it:
+3. Download the files, and keep the same folders on your computer:
    - `tree.json`, `index.json`, `photos.json` and `SKILL.md`
    - `families`, the most important folder
    - `sources`, `stories` and `filed`
 
-   We haven't confirmed that a whole folder can be downloaded at once. If it can't, download the files one by one. In `filed`, you only need the new ones,
-   because filed photos don't change.
+   After the first time, ask the AI **"Which files on the drive changed since my last copy?"** Download only those, and replace the ones in the
+   duplicate. Then check that `families` has at least as many files on the drive as in your copy. Fewer means that one was deleted.
 4. Open one file from `families`, to see that the copy is good.
 5. Tell the AI **"I made a copy today"**. It saves the date, and reminds you after a month.
 

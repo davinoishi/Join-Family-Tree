@@ -120,6 +120,7 @@ work only when the destination is a computer. Version 1 works around it:
 6. Send invitations made through Join under Join's name. Whether that already happens is being tested.
 7. Show a family's shared drive in the Join apps, with upload, for a person who has added no computer.
 8. When an uploaded file has the same name as an existing one, keep both or ask. Today the new one replaces it, without a warning.
+9. Download a whole folder, or the whole drive, in the web app. Today it's one file at a time, which makes a monthly copy hard work.
 
 Version 1 doesn't wait for these.
 

@@ -495,3 +495,10 @@ one who decides, and offered to add a note to the review. Rosa's household is by
 | **Muse** | Passed | **Failed** |
 
 These are one or two tries each. They show what an app can do, not what it always does.
+
+### Taking a copy of the drive, same day
+
+- **The noBGP web app can't download a folder.** Files have to be downloaded one at a time (reported by the tester). A family with 40 households would need more than 40 downloads for a first copy.
+- **Join's tools can copy a folder within the drive in one call.** Tried from Claude Code: `fs_copy` with `recursive`, from `/families` to `/copies/2026-12-25/families`. All 7 households were copied, and Rosa's
+  has the same hash as before (`180a1079`). The trial copy was removed afterwards. Such a copy helps when one file is damaged. It doesn't help if the drive is lost, and any member can delete it.
+- Not tested: whether ChatGPT, Gemini and Muse can make such a copy, or say which files changed since a date.

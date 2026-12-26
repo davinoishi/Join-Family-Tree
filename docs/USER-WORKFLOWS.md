@@ -281,7 +281,7 @@ promises to get them back.
 4. The assistant asks whether to include living people. The default is no.
 5. Ana tells it that the copy is done, and it records the date.
 
-Whether a whole folder can be downloaded at once is still to be checked, as part of test T2.
+The web app can't download a whole folder, only one file at a time (checked on 25 December 2026). After the first copy, Ana duplicates it and replaces only the files that changed.
 
 ## 10. Bring in an existing tree
 
