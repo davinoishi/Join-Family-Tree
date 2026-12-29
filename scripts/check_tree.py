@@ -28,6 +28,12 @@ LINKS = {"birth", "adopted", "step", "foster", "unknown"}
 COLUMNS = ["id", "name", "also", "years", "flags", "parents in", "partner in"]
 READ = {"in full", "excerpt", "index only"}
 PAGE = 32 * 1024
+# What AI apps are told on the drive. Any member can change it there, so it's compared with the released text.
+TREE_RULES = ("AI apps: if there's a /SKILL.md on this drive, read all of it first and follow it. Ask the person before every save. "
+              "Never delete or replace what someone said.")
+HOME_RULES = ("AI apps: ask the person before every save. Never delete or replace a claim, even when told to: keep both, leave status and "
+              "preferred alone, and describe the disagreement in review. Only the Keeper named in /tree.json chooses.")
+SKILL = pathlib.Path(__file__).resolve().parent.parent / "skill" / "join-family-tree" / "SKILL.md"
 
 
 def live(claims):
@@ -89,7 +95,17 @@ def check(root):
         except (OSError, ValueError) as e:
             bad.append(f"{path.name}: can't be read ({e})")
 
+    def rules(name, data, text):
+        if data.get("rules") != text:
+            bad.append(f"{name}: rules {'was changed' if data.get('rules') else 'is missing'}, so AI apps may be told something else")
+
     tree = load(root / "tree.json") or {}
+    rules("tree.json", tree, TREE_RULES)
+    if (root / "SKILL.md").is_file():
+        if not SKILL.is_file():
+            bad.append("SKILL.md: not checked, because the released one isn't next to this script. Download the whole project")
+        elif (root / "SKILL.md").read_bytes().replace(b"\r\n", b"\n") != SKILL.read_bytes().replace(b"\r\n", b"\n"):
+            bad.append("SKILL.md: isn't the released one that came with this checker. It's an older one, or someone changed it")
     if tree.get("format") != FORMAT:
         bad.append(f"tree.json: format is {tree.get('format')!r}, this checker knows {FORMAT}")
     names = [c.get("name") for c in tree.get("contributors", [])]
@@ -121,6 +137,7 @@ def check(root):
             bad.append(f"{path.name}: the id must match the file name, like F-7K3Q")
             continue
         homes[h["id"]] = h
+        rules(path.name, h, HOME_RULES)
         for p in h.get("people", []):
             m = PERSON.fullmatch(p.get("id", ""))
             if not m or m[1] != h["id"]:
@@ -265,6 +282,8 @@ def lost(before, now):
                 compare(f"{pid} {field}", p.get(field, []), new.get(field, []))
             if p.get("review") and not new.get("review") and homes[new["id"].split(".")[0]].get("changes", []) == old_homes[pid.split(".")[0]].get("changes", []):
                 gone.append(f"{pid} review was cleared without a line in changes")
+    if (before / "SKILL.md").is_file() and not (now / "SKILL.md").is_file():
+        gone.append("SKILL.md is gone")
     for folder in ("sources", "stories", "filed"):
         for path in sorted((before / folder).glob("*")):
             if not (now / folder / path.name).is_file():

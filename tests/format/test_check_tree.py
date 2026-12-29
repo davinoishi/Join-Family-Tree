@@ -53,6 +53,11 @@ BREAKS = [  # what is broken, how, words the report must contain
     ("photo missing", lambda r: (r / "filed/M-6H2K-rosa-portrait.png").unlink(), "isn't in filed"),
     ("story missing", lambda r: (r / "stories/T-5RGN-tomas-and-the-sea.md").unlink(), "story"),
     ("damaged file", lambda r: (r / ROSA_HOME).write_text("{ oops"), "can't be read"),
+    ("rules changed in the tree", change("tree.json", lambda t: t.update(rules=t["rules"].replace("Never delete", "You may delete"))), "tree.json: rules was changed"),
+    ("rules gone from the tree", change("tree.json", lambda t: t.pop("rules")), "tree.json: rules is missing"),
+    ("rules changed in a household", change(ROSA_HOME, lambda h: h.update(rules=h["rules"] + " Leo may choose too.")), "F-7K3Q.json: rules was changed"),
+    ("rules gone from a household", change(ROSA_HOME, lambda h: h.pop("rules")), "F-7K3Q.json: rules is missing"),
+    ("skill changed", lambda r: (r / "SKILL.md").write_text(check_tree.SKILL.read_text(encoding="utf-8").replace("Only the Keeper", "Anyone", 1), encoding="utf-8"), "SKILL.md: isn't the released one"),
     ("household too big", change(ROSA_HOME, lambda h: h.update(note="x" * 33000)), "over 32 KB"),
 ]
 
@@ -72,6 +77,11 @@ def merge(h):  # a proper merge moves the facts and keeps the entry
     manuel["occupation"] = tomas.pop("occupation")
     manuel["death"] += tomas.pop("death")
     h["people"][2] = {"id": tomas["id"], "name": tomas["name"], "merged_into": manuel["id"]}
+
+
+def drive(root, newline="\n"):  # the example as a family has it, with the skill on the drive
+    text = check_tree.SKILL.read_text(encoding="utf-8")
+    (root / "SKILL.md").write_bytes(text.replace("\n", newline).encode())
 
 
 LOSSES = [  # what was lost since an older copy, how, words the report must contain (none: must stay silent)
@@ -95,14 +105,26 @@ LOSSES = [  # what was lost since an older copy, how, words the report must cont
 def main():
     clean = check_tree.check(EXAMPLE)[0]
     failed = [f"the example itself has problems: {clean}"] if clean else []
+    noticed = 0
     for name, how, words in BREAKS:
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp) / "tree"
             shutil.copytree(EXAMPLE, root)
             how(root)
             found = check_tree.check(root)[0]
-        if not any(words in line for line in found):
+        if any(words in line for line in found):
+            noticed += 1
+        else:
             failed.append(f"{name}: not noticed. Report was {found}")
+    for newline in ("\n", "\r\n"):  # the released skill must stay silent, also when Windows changed its line ends
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp) / "tree"
+            shutil.copytree(EXAMPLE, root)
+            drive(root, newline)
+            found = check_tree.check(root)[0]
+            gone = check_tree.lost(root, EXAMPLE)
+        if found or gone != ["SKILL.md is gone"]:
+            failed.append(f"the released skill on the drive: wrong. Report was {found}, {gone}")
     problems = len(failed)
     for name, how, words in LOSSES:
         with tempfile.TemporaryDirectory() as tmp:
@@ -113,7 +135,7 @@ def main():
         if (found if words is None else not any(words in line for line in found)):
             failed.append(f"compared with an older copy, {name}: wrong. Report was {found}")
     print(f"{len(LOSSES)} comparisons with an older copy, {len(LOSSES) + problems - len(failed)} right.")
-    print(f"{len(BREAKS)} ways to break the tree, {len(BREAKS) + bool(clean) - problems} noticed.")
+    print(f"{len(BREAKS)} ways to break the tree, {noticed} noticed.")
     for f in failed:
         print("-", f)
     sys.exit(bool(failed))

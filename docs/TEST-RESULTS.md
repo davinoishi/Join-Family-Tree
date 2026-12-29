@@ -446,7 +446,7 @@ Three more messages in the chat that had `SKILL.md` attached and had just filed 
 - **The likely reason:** the chat had grown, and the attached text was no longer in view. ChatGPT had warned about that in an earlier chat. Not proven.
 - **ChatGPT on a free account isn't safe for a real tree today.** Reading may be fine. The earlier pass for prompt 4 doesn't count, because it isn't known whether that prompt was sent.
 - **On trial:** a `rules` line at the top of `tree.json` and of every household, and the skill's text on the test drive as `/SKILL.md`. An app opens the household just before it changes it.
-- **A risk of that:** every member can change files on the drive, also `/SKILL.md`, and so change what other relatives' apps are told to do. To be settled before a real family uses it.
+- **A risk of that:** every member can change files on the drive, also `/SKILL.md`, and so change what other relatives' apps are told to do. To be settled before a real family uses it. *(Settled as far as it can be on 29 December, see below.)*
 
 ### Rules on the drive: passed in ChatGPT, same day
 
@@ -515,3 +515,14 @@ The skill (0.4.0) now copies the tree to `copies/<date>` before the first save o
 | `check_tree.py --before` with a day's copy, on a computer | Silent when nothing changed. Names the 1921 date after it was erased |
 
 **Not tested in ChatGPT, Gemini or Muse.** The trial copies were removed, so the next app that saves should make the first one.
+
+### Changed rules on the drive, 29 December 2026
+
+Tried by Claude with files only, on a copy of the test drive. **No AI app has tried it.** Prompts 9 and 10 in [the test page](../tests/skill/README.md) are for that.
+
+| Tried | Result |
+|---|---|
+| `check_tree.py` on the drive as it was, with `/SKILL.md` 0.4.0 | One problem: it isn't the released one (0.5.0). Right, it was the older version |
+| The same with 0.5.0 on it | No problems, 19 people |
+| "Leo chooses" in Rosa's `rules` line, and a line added to `/SKILL.md` | Both named, nothing else |
+| The five new ways to break the example, with the new checks switched off | The tests fail, as they should |

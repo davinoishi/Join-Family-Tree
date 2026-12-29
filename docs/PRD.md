@@ -375,6 +375,7 @@ measurements.
 | The Keeper invites family into the organization with their own computers | The skill creates a separate one and refuses any that contains a computer (S1, S2) |
 | Uploading photos in a browser is too awkward | Test T2 early. Ask noBGP for the upload page on shared drives |
 | An AI ignores the skill's rules | Keep the rules few and near the top. Test each release on all four apps with the same script |
+| A relative changes `/SKILL.md` or a `rules` line on the drive, and other apps follow it | An installed skill ignores the drive's copy and names a changed `rules` line. The checker compares both with the released text, and the Keeper puts them back. An app that only has the drive's copy stays exposed until then |
 | An AI app changes its rules or plans | "Last checked" dates, and the skill text works when pasted |
 | Two relatives upload different photos with the same name, such as `IMG_0412.jpeg`, and one is lost | A folder per relative and unique names for filed photos (P10). Within one person's folder it can still happen, so file uploads promptly |
 | Photos give away where living relatives live | Warn before the first upload (P7). The skill can't remove it, because its file tools only edit text |

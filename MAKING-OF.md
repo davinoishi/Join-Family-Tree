@@ -420,3 +420,25 @@ WRONG THEORY: `atomic` would keep half-finished copies from showing. Join refuse
 
 **Limits, written in the guide:** no sources, stories or photos in it, and an app without the skill makes none. Muse without the skill, the worst case so far, would find only the copies that others made. Tested with the calls themselves and
 with three broken versions of the skill's text, which were all caught. NOT TESTED: whether any app follows it.
+
+## Session 5 — 29 December 2026: who guards the rules on the drive? (T-348)
+
+Since 25 December the drive carries the skill's text and a `rules` line in every file, because a free ChatGPT account has nothing else. Every member can edit those, so one relative can change what
+everybody's app is told. It had been written down as a risk "to be settled before a real family uses it". Davin asked for it to be worked on.
+
+**What can't be had:** a lock. Join has no read-only role (already asked of noBGP). So the question became who notices, and how the Keeper puts it right.
+
+**Decided by Claude (0.5.0):**
+
+- **An installed skill wins.** The skill didn't say which text counts when an app has its own copy *and* finds another on the drive. So a changed `/SKILL.md` might have overruled a good installed one. Now it's
+  the app's own copy, and no app edits `/SKILL.md`, whoever asks.
+- **A `rules` line that isn't word for word the known text isn't followed.** The app says so, and puts it back only for the Keeper.
+- **`check_tree.py` compares** `/SKILL.md` and every `rules` line with the released text. An older version is reported too, since the answer is the same: upload the released one.
+- **The guide** has a section on it, and the Keeper's monthly copy now catches it without Python: `SKILL.md` should never be in the list of changed files unless the Keeper did it.
+
+**Considered and dropped:** the file's hash in `tree.json`, so that every app could compare. Whoever can edit one file can edit the other, and it costs every app a call at each start.
+
+**The weak spot stays:** an app that only has the drive's copy, so free ChatGPT, follows a changed text until the Keeper notices. That's in the README in plain words.
+
+**Checked:** 29 of 29 ways to break the example are noticed (24 before), 14 of 14 comparisons, 19 of 19 skill checks. With the new checks switched off, the tests failed as they should (25 and 28 of 29). On a copy of
+the test drive, the checker first reported `/SKILL.md`, rightly: it was still 0.4.0. With 0.5.0 it's silent, and it named both planted changes. **NOT TESTED:** whether any AI app notices a changed line.

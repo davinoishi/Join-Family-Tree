@@ -62,6 +62,10 @@ test("makes the day's copy before anything is saved, and never into an existing 
      and "never copy into a folder" in saving and "Never change or delete anything in `/copies`" in saving)
 test("the day's copy holds every file at the top of the tree",
      all(f'"{p.name}"' in saving for p in (ROOT / "examples/example-family").glob("*.json")))
+test("the rules for the drive are the ones that the checker expects",
+     tree["rules"] == check_tree.TREE_RULES and home["rules"] == check_tree.HOME_RULES)
+test("an installed skill wins over the drive's copy, and no app changes that copy",
+     "follow that one, not `/SKILL.md` on the drive" in TEXT and "Never change or replace `/SKILL.md`" in TEXT)
 test("a free app can read the skill from the drive in one part", len(TEXT.encode()) < 32 * 1024, str(len(TEXT.encode())))
 test("tree example has the known format", tree["format"] == check_tree.FORMAT)
 test("index columns match", index["columns"] == check_tree.COLUMNS)

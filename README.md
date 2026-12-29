@@ -155,6 +155,8 @@ The noBGP web app can't download a whole folder, only one file at a time. So the
 
    After the first time, ask the AI **"Which files on the drive changed since my last copy?"** Download only those, and replace the ones in the
    duplicate. Then check that `families` has at least as many files on the drive as in your copy. Fewer means that one was deleted.
+
+   **`SKILL.md` should only change when you replace it.** If it changed and that wasn't you, see [If someone changed the rules](#if-someone-changed-the-rules).
 4. Open one file from `families`, to see that the copy is good.
 5. Tell the AI **"I made a copy today"**. It saves the date, and reminds you after a month.
 
@@ -167,7 +169,7 @@ private papers.
 python3 scripts/check_tree.py --before "family-tree 2026-11-25" "family-tree 2026-12-25"
 ```
 
-It lists people, facts, sources, stories and photos that are gone, and mistakes in the files.
+It lists people, facts, sources, stories and photos that are gone, and mistakes in the files. It also says when `SKILL.md` or the rules inside the files aren't the released ones.
 
 ### Put something back
 
@@ -181,6 +183,19 @@ It does this only for the Keeper.
 3. Find the last good version of the damaged file, in your own copy or in `copies` on the drive. One household is one file in `families`.
 4. Upload it to the same folder on the drive, under the same name. **It replaces the one there**, along with anything that was added to that file since.
 5. Say "Open our family tree", and look at that person. Then add the newer facts again.
+
+### If someone changed the rules
+
+The file `SKILL.md` on the drive, and a line called `rules` in the family's files, tell the AI apps how to behave. Every member can change them, also by accident. Then a relative's app may stop
+asking before it saves, or delete things. An app that has the skill itself is told to ignore the drive's copy. ChatGPT on a free account can't, because that's the only one it has.
+
+For the Keeper:
+
+1. Ask everyone to stop making changes.
+2. Download `SKILL.md` again from [this project](skill/join-family-tree/SKILL.md), and upload it to the drive in the same place. It replaces the changed one.
+3. If your AI app or the check above named a `rules` line, tell your AI: **"Put the rules back."** Your app needs the skill itself for this. In ChatGPT on a free account, attach the `SKILL.md` that you just downloaded.
+4. Ask everyone to start a new chat. An open one may still follow the changed text.
+5. Compare with your last copy, to see whether anything was lost in the meantime.
 
 ## Everyday use
 
@@ -206,6 +221,7 @@ It does this only for the Keeper.
 | The photo address shows "Unauthorized", or isn't on `app.nobgp.com` | Don't sign in there. Go to app.nobgp.com, then **Networks**, **family-tree**, **Files**, **upload-here**, and your own folder |
 | It forgets the rules in a long chat | Start a new chat |
 | Something is gone | [Put it back from a copy](#4-keep-copies) |
+| The AI says that the rules were changed | [Put them back](#if-someone-changed-the-rules) |
 
 ## Leaving
 
@@ -226,7 +242,7 @@ With an invented family, on 23 to 25 December 2026. [All the results](docs/TEST-
 
 These are a few tries each, not a promise.
 
-**Not tested yet:** the day's copies in any app, starting a new tree from ChatGPT, Gemini or Muse, uploading `SKILL.md` or putting back a file through the browser, two people saving at the
+**Not tested yet:** the day's copies in any app, whether an app notices changed rules, starting a new tree from ChatGPT, Gemini or Muse, uploading `SKILL.md` or putting back a file through the browser, two people saving at the
 same moment, uploads from an Android phone, and the Join apps.
 
 ## For developers

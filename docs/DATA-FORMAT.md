@@ -16,6 +16,7 @@ Three ideas explain most of it:
 
 ```text
 tree.json                          the tree's name, its Keeper and its contributors
+SKILL.md                           the skill's text, for apps that don't have it. Only the Keeper replaces it
 index.json                         one line per person
 families/F-7K3Q.json               one household: partners, children and their facts
 sources/S-M2XD-rosa-baptism-1921.json   one record
@@ -48,7 +49,7 @@ person's facts stay in that file for good, even after they marry or their parent
 }
 ```
 
-`rules` is optional, see [below](#rules-inside-the-files).
+It starts with `rules`, see [below](#rules-inside-the-files).
 
 Everyone who adds something is a contributor, and each name is used once. A second Leo becomes "Leo M.". `person` is left out for
 someone who isn't in the tree. `last_copy` is the day the Keeper last downloaded a copy, and is left out until then. **If `format` is higher than the skill knows, the skill only reads.**
@@ -59,7 +60,7 @@ A household is a couple, or one parent, and their children.
 
 | Field | What it holds |
 |---|---|
-| `rules` | Optional. A reminder for AI apps, see below |
+| `rules` | A reminder for AI apps, always the same text, see below |
 | `id` | Same as the file name |
 | `partners` | One or more person IDs, in any order. One ID means that the other parent isn't known |
 | `marriage`, `marriage_place`, `separation` | Optional claims. No `marriage` means that we don't know of one |
@@ -231,17 +232,30 @@ On 24 December 2026:
 
 - The example has 16 people in 7 households, and covers remarriage, a step-parent, adoption, a same-sex couple, an unknown
   father, a merge, a second alphabet, a disagreement and a disproved claim. The checker finds no problems in it.
-- [test_check_tree.py](../tests/format/test_check_tree.py) breaks the example in 24 ways, and the checker notices all 24. It also makes 14 comparisons with an older copy.
+- [test_check_tree.py](../tests/format/test_check_tree.py) breaks the example in 29 ways, and the checker notices all 29. It also makes 14 comparisons with an older copy.
 - On the shared drive: two index edits in one save, a refused save on an old `sha256`, and a photo copied between two folders with a
   matching `sha256`.
 - **Not tested:** whether ChatGPT, Gemini and Muse follow these rules. That comes with the skill.
 
 ## Rules inside the files
 
-`tree.json` and each household can start with `rules`, a short text for AI apps. An app always opens a household just before it changes it, so this is where a reminder
+`tree.json` and each household start with `rules`, a short text for AI apps. An app always opens a household just before it changes it, so this is where a reminder
 is most likely to be seen, even if the app has no skill or has lost track of it in a long chat. The text is the same in every household, and the
 [example](../examples/example-family) has it. **On trial since 25 December 2026.** It's a request, not a lock: anyone who can write to the drive can still change anything. In our tests, ChatGPT followed it
 and Muse didn't.
+
+### When someone changes the rules
+
+`/SKILL.md` and the `rules` lines tell other relatives' apps what to do, and every member can change them, on purpose or by accident. Nothing on a shared drive can prevent that. What there is instead:
+
+| Protection | What it does | What it can't do |
+|---|---|---|
+| The skill, installed in the app or attached | It's followed instead of the drive's copy. It never changes `/SKILL.md`, and says so when a `rules` line isn't the known text | Help an app that only has the drive's copy, such as ChatGPT on a free account |
+| `check_tree.py`, on a copy of the drive | Compares `/SKILL.md` and every `rules` line with the released text. Any difference is a problem, also an older version | Notice anything before the Keeper takes a copy |
+| The Keeper's monthly copy | If `/SKILL.md` changed and the Keeper didn't do it, someone else did | The same |
+
+**Putting it right** is the Keeper's job. For `/SKILL.md`: upload the released file over it. For a `rules` line: ask the AI, or upload that file from the last good copy. Then everyone starts a new chat, because an
+open one may still have the changed text. The [guide](../README.md#if-someone-changed-the-rules) has the steps.
 
 ## Noticing a loss
 
